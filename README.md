@@ -9,23 +9,21 @@ Code, results and paper for a contribution to Direction 5, problem **P3** ("Mode
 P3 asks whether world models represent scenes as bound, reusable objects. For a model that must act on objects it cannot see, that comes down to three questions:
 
 - **Q1.** Does the model bind each object's identity to its location?
-- **Q2.** Do its predictions use that binding?
-- **Q3.** Does the binding follow an object that moves while out of sight?
+- **Q2.** Do the model's predictions depend on that binding?
+- **Q3.** Is the binding updated when an object moves to a new location?
 
 ## Answers
 
-**In brief:** current video, 3D and multimodal models bind an object's identity to its location, and their predictions depend on that binding. But the binding is not updated when the object moves, even when the move is seen. The information needed to update it is represented; it just doesn't enter the binding.
+**In brief:** video, 3D and multimodal models bind an object's identity to its location, and a latent predictor carries this binding into its forecast. The binding is not updated when the object moves, even when the movement is seen, although the movement itself is represented.
 
-- **Q1: Yes.** Video encoders keep which colour went behind which wall for 36 hidden frames. A recurrent 3D model holds the binding only briefly.
-- **Q2: Yes, where we can test it (V-JEPA).** The binding is spread across the predictor's context:
-  - Removing it from the hidden phase, or from the visible history, halves the binding in the forecast; keeping it only in the wall tokens leaves 4–5%.
-  - Transplanting the walls' tokens moves the forecast 5× more than random tokens.
+- **Q1: Yes.** Video encoders keep which colour went behind which wall for at least 36 hidden frames (75–95%, chance 50%). A recurrent 3D model (CUT3R) holds the binding only for a few frames.
+- **Q2: Partly** (tested in V-JEPA, the only models with a predictor).
+  - The forecast carries the binding, spread across the context. Removing it from the hidden phase, or from the visible history, halves it in the forecast. Keeping it only in the wall tokens leaves 4–5%.
   - The binding survives a 24-frame latent rollout.
-  - But it barely shapes what the forecast expects when the walls fall: V-JEPA 2.1 favours the true arrangement by a minute margin (63–68% of scenes), V-JEPA 2 not at all.
-- **Q3: No.** When a ball crosses to the other wall in full view, the binding code does not follow it, not even to where it was last seen.
-  - The crossing itself is still represented: it can be decoded from all three video encoders, and from SmolVLM2 at 98%.
-  - SmolVLM2's spoken answer is still at chance.
-  - In a reveal test (the walls fall), V-JEPA 2.1's forecast does not expect the balls where they went (45–50% of 88 scenes), although the same test detects its expectation when the balls stay put.
+  - But it barely shapes what the forecast expects when the walls fall. V-JEPA 2.1 favours the true arrangement by a minute margin (63–68% of scenes); V-JEPA 2 not at all.
+- **Q3: No.** When a ball crosses to the other wall in full view, the binding does not follow it, not even to where the ball was last seen.
+  - When the walls fall, V-JEPA 2.1's forecast does not expect the balls where they went (45–50% of 88 scenes). The same test does detect its expectation when the balls stay put.
+  - The crossing itself is represented: probes trained on crossing clips decode it from all three video encoders (up to 75–77%) and from SmolVLM2 (98%). SmolVLM2's spoken answer is still at chance.
 
 ## How we ask
 
@@ -47,12 +45,19 @@ We test three model families from Direction 5: video encoders (V-JEPA 2, V-JEPA 
 | Tracking, static-set probe transferred | 56 / 56 | 51 / 47 | 58 / 52 | 50 | 53 / 50 | 49 / 41 | 22 / 21 |
 | Tracking, probe trained on crossing clips | **68 / 77** | 58 / **75** | **66 / 75** | 50 | 52 / 57 | 58 / 52 | **90 / 98** |
 
-The scores are within-scene two-alternative forced-choice accuracy (%), where chance is 50%. Tracking cells give the linear / one-hidden-layer probe. **Bold** marks results above a permutation null at p ≤ 0.04. SmolVLM2 is read at layer 24, at the answer position.
+The scores are within-scene two-alternative forced-choice accuracy (%), where chance is 50%. Tracking cells give the linear / one-hidden-layer probe. **Bold** marks results above a permutation null at p ≤ 0.04. SmolVLM2 is read at layer 24, at the answer position. DINOv2 sees a single frame, and the two clips' frames are identical, so it scores exactly 50.
+
+**Reveal test** (the walls fall; share of scenes in which the true context predicts the revealed balls better, causal targets):
+
+| | V-JEPA 2 | V-JEPA 2.1 |
+|---|---|---|
+| Static set (60 scenes) | 48–62% (n.s.) | **63–68%** (p ≤ 0.03) |
+| Tracking set (88 scenes) | 41–49% (n.s.) | 45–50% (n.s.) |
 
 ## Repository layout
 
 ```
-paper/            p3_binding.tex / .pdf, fig_results.pdf
+paper/            p3_binding.tex / .pdf, figures
 results/          result files behind every number in the paper (JSON + logs)
 scripts/kubric/   scene generators (run inside the Kubric Docker image) and build driver
 scripts/probe/    feature extraction, probes, permutation tests, VLM and CUT3R read-outs
@@ -81,8 +86,8 @@ bash scripts/run_all.sh
 **Paths.** Outputs go to `out/`. The analyses print the tables and write JSON next to the features. `results/` holds the copy used in the paper.
 
 **Run times on one RTX 3050:**
-- Rendering takes about 8.5 hours on CPU with 4 workers.
-- Feature extraction takes about 3 hours.
+- Rendering takes about 8.5 hours on CPU with 4 workers, plus about 6 hours for the reveal extension.
+- Feature extraction takes about 3 hours. The reveal test takes about 3 hours for V-JEPA 2.1 (its causal targets need many passes of the ViT-G teacher).
 - The permutation tests take about 20 minutes per subset on 16 cores.
 
 **Individual pieces:**
