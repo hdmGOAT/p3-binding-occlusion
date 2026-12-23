@@ -12,6 +12,20 @@ P3 asks whether world models represent scenes as bound, reusable objects. For a 
 - **Q2.** Do its predictions use that binding?
 - **Q3.** Does the binding follow an object that moves while out of sight?
 
+## Answers
+
+**In brief:** current video, 3D and multimodal models bind an object to the place they last saw it, not to where it is. The information needed to update the binding is represented, but it does not enter the binding.
+
+- **Q1: Yes.** Video encoders keep which colour went behind which wall for 36 hidden frames. A recurrent 3D model holds the binding only briefly.
+- **Q2: Yes, where we can test it (V-JEPA).**
+  - Transplanting the walls' tokens moves the forecast 5× more than random tokens.
+  - The binding survives a 24-frame latent rollout.
+- **Q3: No.** The binding stays with the place each colour was last seen.
+  - The crossing itself is still represented: it can be decoded from all three video encoders, and from SmolVLM2 at 98%.
+  - SmolVLM2's spoken answer is still at chance.
+
+## How we ask
+
 We test three model families from Direction 5: video encoders (V-JEPA 2, V-JEPA 2.1, VideoMAE), a recurrent 3D model (CUT3R) and a video-language model (SmolVLM2), with single-frame DINOv2 and random weights as controls. We render matched pairs of clips that are **pixel-identical once the objects are hidden** and differ only in which colour went behind which wall. Any difference between the two clips' hidden-frame representations therefore comes from memory of the binding. The benchmark has two conditions:
 
 - **Last-seen set (60 scenes).** Two balls roll behind two identical walls and stop there. In the matched clip the colours are swapped.
@@ -31,16 +45,6 @@ We test three model families from Direction 5: video encoders (V-JEPA 2, V-JEPA 
 | Tracking, probe trained on crossing clips | **68 / 77** | 58 / **75** | **66 / 75** | 50 | 52 / 57 | 58 / 52 | **90 / 98** |
 
 The scores are within-scene two-alternative forced-choice accuracy (%), where chance is 50%. Tracking cells give the linear / one-hidden-layer probe. **Bold** marks results above a permutation null at p ≤ 0.04. SmolVLM2 is read at layer 24, at the answer position.
-
-**In brief:** current video, 3D and multimodal models bind an object to the place they last saw it, not to where it is. The information needed to update the binding is represented, but it does not enter the binding.
-
-- **Q1: Yes.** Video encoders keep which colour went behind which wall for 36 hidden frames. A recurrent 3D model holds the binding only briefly.
-- **Q2: Yes, where we can test it (V-JEPA).**
-  - Transplanting the walls' tokens moves the forecast 5× more than random tokens.
-  - The binding survives a 24-frame latent rollout.
-- **Q3: No.** The binding stays with the place each colour was last seen.
-  - The crossing itself is still represented: it can be decoded from all three video encoders, and from SmolVLM2 at 98%.
-  - SmolVLM2's spoken answer is still at chance.
 
 ## Repository layout
 
