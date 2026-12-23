@@ -28,12 +28,14 @@ We test three model families from Direction 5: video encoders (V-JEPA 2, V-JEPA 
 
 The scores are within-scene two-alternative forced-choice accuracy (%), where chance is 50%. Tracking cells give the linear / one-hidden-layer probe. **Bold** marks results above a permutation null at p ≤ 0.04. SmolVLM2 is read at layer 24, at the answer position.
 
-- **Binding at an instant is present.** Pretrained video encoders keep the colour–wall binding through 36 hidden frames, and the V-JEPA predictor uses it.
-  - Transplanting the walls' hidden-phase tokens shifts the forecast 5× more than the same number of random tokens.
-  - The binding survives a 3-step latent rollout of V-JEPA 2 (93%).
-- **Binding through time is not.** The code that carries the binding does not follow a ball that crosses while hidden: the transferred probe stays at chance.
-  - The crossing itself is still decodable, by a probe trained on crossing clips.
-  - SmolVLM2 encodes the crossing at up to 98%, yet its spoken answer stays at chance (49%).
+**In brief:** current video, 3D and multimodal models bind an object to the place they last saw it, not to where it is. The information needed to update the binding is represented, but it does not enter the binding.
+
+1. **Binding at an instant is present and used.**
+   - The video encoders keep which colour went behind which wall for 36 hidden frames.
+   - Transplanting the walls' tokens moves the V-JEPA forecast 5× more than random tokens.
+   - The binding survives a 24-frame latent rollout.
+2. **The binding does not follow a hidden object.** When a ball crosses while hidden, the transferred probe stays at chance in every video encoder.
+3. **The crossing is represented but not used.** Probes trained on crossing clips recover it in all three video encoders, and most strongly in SmolVLM2 (98%), whose spoken answer is still at chance.
 
 ## Repository layout
 
