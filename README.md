@@ -1,4 +1,4 @@
-# Probing binding through occlusion in video world models
+# Probing binding through occlusion in video, 3D and multimodal world models
 
 Code, results and paper for a contribution to Direction 5, problem **P3** ("Models may not bind entities compositionally") of the Elemental Research working paper *Open Problems in World Models and Interpretability*.
 
@@ -6,9 +6,9 @@ Code, results and paper for a contribution to Direction 5, problem **P3** ("Mode
 
 ## Question
 
-Do video world models bind an object's identity to its location, and does that binding follow the object when it moves out of sight?
+Do world models bind an object's identity to its location, and does that binding follow the object when it moves out of sight?
 
-We render matched pairs of clips that are **pixel-identical once the objects are hidden** and differ only in which colour went behind which wall. Any difference between the two clips' hidden-frame representations therefore comes from memory of the binding. The benchmark has two conditions:
+We test three model families from Direction 5: video encoders (V-JEPA 2, V-JEPA 2.1, VideoMAE), a recurrent 3D model (CUT3R) and a video-language model (SmolVLM2), with single-frame DINOv2 and random weights as controls. We render matched pairs of clips that are **pixel-identical once the objects are hidden** and differ only in which colour went behind which wall. Any difference between the two clips' hidden-frame representations therefore comes from memory of the binding. The benchmark has two conditions:
 
 - **Last-seen set (60 scenes).** Two balls roll behind two identical walls and stop there. In the matched clip the colours are swapped.
 - **Tracking set (120 scenes).** Each colour enters from a fixed side. The two clips differ only in whether each ball stops behind its near wall or crosses, unseen, to the far one. A memory of where each colour entered scores at chance.
