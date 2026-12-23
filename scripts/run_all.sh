@@ -32,3 +32,4 @@ for s in old new all; do $PY scripts/probe/pair_robust.py --subset $s --perms 10
 
 # 4. Figure
 $PY scripts/make_figure.py
+$PY scripts/make_scene_figure.py

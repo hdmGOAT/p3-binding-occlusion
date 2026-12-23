@@ -33,7 +33,7 @@
 
 \lab{Related work.} The binding problem has been proposed as an explanation for the limited systematic generalisation of distributed representations [1], and slot-based object-centric architectures are the principal attempt to address it [2], [3]. In pretrained image transformers, whether two patches belong to the same object is decodable with up to 90\% accuracy [4], and instances of a shared category are separated by attention routing rather than token content [5]. Language and vision-language models bind entities through content-independent binding indices [6], [7]; after a swap, however, they rebind only when an entity is queried, and no probe recovers the updated state before the query [8], [9]. For world models, planning in slot-based models improves with binding quality [10], yet standard slot models keep object identity across only 20--27\% of occlusions longer than one second [11], and identity benchmarks for video generators score appearance rather than which object is which [12]. To our knowledge, no study has examined whether video, 3D or multimodal world models bind an object's identity to its location through occlusion, or whether a predictor uses such a binding.
 
-\lab{Proposed benchmark and preliminary experiments.} We propose matched clips that hold every feature constant and vary only the binding: the same colours, the same occupied locations and pixel-identical frames once the objects are hidden, so that only a representation pairing each colour with its location can tell the two clips apart. The benchmark has two conditions. In the \emph{last-seen} condition, two balls roll behind two identical walls and come to rest; the matched clip swaps the colours. In the \emph{tracking} condition, each colour enters from a fixed side and the clips differ only in whether each ball stops behind the nearer wall or crosses, unseen, to the farther one, so a memory of where each colour entered gives chance performance. For each model, a probe predicts the colour behind the left wall from features read past-only at hidden frames, scored as a within-scene two-alternative forced choice (2AFC; chance 50\%) and compared against a permutation null. In the tracking condition we report two probes: one trained on the last-seen condition and transferred unchanged, which asks whether the code that carries the binding follows the object, and one trained on the tracking condition itself, which asks whether the crossing is decodable at all.
+\lab{Proposed benchmark and preliminary experiments.} We propose matched clips that hold every feature constant and vary only the binding: the same colours, the same occupied locations and pixel-identical frames once the objects are hidden, so that only a representation pairing each colour with its location can tell the two clips apart. The benchmark has two conditions. In the \emph{last-seen} condition, two balls roll behind two identical walls and come to rest; the matched clip swaps the colours. In the \emph{tracking} condition, each colour enters from a fixed side and the clips differ only in whether each ball stops behind the nearer wall or crosses, unseen, to the farther one, so a memory of where each colour entered gives chance performance (Figure~\ref{fig:scenes}). For each model, a probe predicts the colour behind the left wall from features read past-only at hidden frames, scored as a within-scene two-alternative forced choice (2AFC; chance 50\%) and compared against a permutation null. In the tracking condition we report two probes: one trained on the last-seen condition and transferred unchanged, which asks whether the code that carries the binding follows the object, and one trained on the tracking condition itself, which asks whether the crossing is decodable at all.
 
 We ran the benchmark on three families: the video encoders V-JEPA 2-L and V-JEPA 2.1-L [13], [14] (latent prediction) and VideoMAE-L [15] (pixel reconstruction); the recurrent 3D reconstruction model CUT3R [17], whose past survives only in a recurrent state; and the video-language model SmolVLM2-2.2B [18]. Single-frame DINOv2-L [16] and a randomly initialised V-JEPA 2 serve as controls. We used 60 last-seen and 120 tracking scenes rendered with Kubric [19]. All three pretrained video encoders retain the binding for at least 36 hidden frames (75--95\% at the final block), and the probe transfers to colour pairs withheld in training (70--95\%); random weights and DINOv2 are at chance. The V-JEPA predictor uses the binding: its forecast decodes it (92\% and 95\%), transplanting the hidden-phase tokens of the two walls shifts the forecast about five times more than transplanting as many random tokens, and the binding survives a three-step latent rollout of V-JEPA 2 (93\%). In the tracking condition, the transferred probe stays at chance in every encoder (47--58\%): the binding code attaches a colour to the place it was last seen. The crossing itself is not lost: probes trained on crossing clips recover it in all three pretrained encoders (up to 75--77\%, $p \le 0.04$), but not in random weights or CUT3R. SmolVLM2 shows the same dissociation more strongly: its final layer encodes the crossing (90--98\%), the transferred probe selects the entry colour (21\%), and its spoken answer is at chance (49\%).
 
@@ -44,6 +44,13 @@ We ran the benchmark on three families: the video encoders V-JEPA 2-L and V-JEPA
 
 \lab{Stimuli.} Scenes are rendered with Kubric [19] at $256 \times 256$ pixels, 64 frames at 24 fps and 16 samples per pixel. Two identical walls stand left (A) and right (B) of centre at the depth of the balls; wall width, wall colour, ball radius (0.22--0.30) and the gap between the walls are sampled per scene. Ball colours are drawn from a four-colour palette, so six colour pairs occur, cycled with the seed. Balls are rendered for camera rays only (no shadow, reflection or indirect light), so frames are pixel-identical across the two clips of a scene once both balls are hidden; a leak check confirmed a maximum pixel difference of 0 over all matched frames of all scenes. \emph{Last-seen set:} 60 scenes; the balls enter from opposite edges at the same time, decelerate under constant friction and rest behind A and B. \emph{Tracking set:} 120 scenes; the ball entering from the left starts first, and in the crossing clip each ball passes behind its near wall, crosses the visible gap and rests behind the far wall, never in view together with the other ball. The tracking set was rendered in two batches (36 and 84 scenes) from the same generator; scene parameters match between batches.
 
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{fig_scenes.pdf}
+\caption{Sample stimuli (frames cropped to the band containing the walls and the balls' lane). (A) A last-seen scene: in P the yellow ball rests behind the left wall and the blue ball behind the right; Q swaps the colours. (B) A tracking scene: in both clips yellow enters from the left and blue from the right; in X each ball stops behind its near wall, in Y each crosses the gap and rests behind the far wall. Frames outlined in blue are pixel-identical between the two clips of a scene.}
+\label{fig:scenes}
+\end{figure}
+
 \lab{Models and read-out.} Frozen models are read \emph{past-only}: features at a hidden frame are computed from frames up to that frame. For V-JEPA 2 and 2.1 the encoder receives only the tubelets up to the read time. VideoMAE receives its native input of 16 frames at stride 4 ending at the read frame, DINOv2 the single read frame, and CUT3R one frame at a time, so its past survives only in its recurrent state (768-d state tokens). SmolVLM2 receives 16 frames sampled evenly from the start of the clip to the read frame and is asked which colour the ball behind the left wall has, answering with one of the four colour words; we probe its hidden states at the answer position in layers 6, 12, 18 and 24. Encoder features are layer-normalised token features from the final block, mean-pooled over all tokens or over the tokens of wall A; the final block and the final layer were fixed before the tracking-set analysis.
 
 \lab{Probes and statistics.} A probe predicts which of the four colours is behind wall A. Features are standardised, reduced to 32 principal components and standardised again, followed by logistic regression ($C = 0.5$) or a network with one hidden layer of 64 units ($\alpha = 1$). We score each scene as a 2AFC: the probe is correct if it assigns the true colour a higher log-odds margin over the alternative in the correct clip than in the matched clip (exact ties count 0.5). Probes are trained with ten-fold cross-validation over scenes. The permutation null exchanges the two clips of a random half of the scenes and repeats the whole cross-validation (100 permutations for the linear probe and 25 for the nonlinear probe, so the smallest attainable $p$ is 0.010 and 0.038); transferred probes are tested with an exact binomial test. Intervals are normal-approximation 95\% intervals over scenes (about $\pm 9$ points at $n = 120$).
@@ -51,40 +58,52 @@ We ran the benchmark on three families: the video encoders V-JEPA 2-L and V-JEPA
 \lab{Predictor analyses.} Context ends four tubelets after both balls are hidden; the predictor forecasts the next four tubelets, and we read the binding from its forecast with the same probe. For causal use we transplant context tokens from one clip into its match and measure how far the forecast's probe margin moves toward the swapped pairing (0 = unchanged, 1 = fully swapped), comparing the tokens of both walls during the hidden phase with an equal number of random hidden-phase tokens. For stability we roll the V-JEPA 2 predictor forward three steps of four tubelets, mapping each forecast back to encoder statistics and feeding it back as context. V-JEPA 2.1's predictor outputs teacher-space features that cannot be fed back, so it is not rolled out.
 
 \begin{table}[h]
-\centering\small\setlength{\tabcolsep}{4pt}
-\caption{Last-seen set (60 scenes). Within-scene 2AFC accuracy (\%), final block, all tokens. ``Unseen pair'' trains on five colour pairs and tests on the sixth, 12 frames after hiding. Predictor rows: V-JEPA only.}
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Last-seen set (60 scenes): within-scene 2AFC accuracy (\%), final block, all tokens. ``Unseen colour pair'' trains on five colour pairs and tests on the sixth, 12 frames after hiding. CUT3R is read at fixed offsets; its 36-frame entry is the end of the clip, and it is 83\% at the moment of hiding.}
 \label{tab:main}
-\begin{tabular}{lcccccc}
+\begin{tabular}{lrrrrrr}
 \toprule
  & V-JEPA 2 & V-JEPA 2.1 & VideoMAE & DINOv2 & Random & CUT3R \\
 \midrule
 Balls visible & 90 & 98 & 95 & 88 & 80 & 92 \\
 12 frames after hiding & 83 & 95 & 95 & 50 & 50 & 62 \\
-36 frames after hiding & 75 & 95 & 88 & 50 & 52 & 53$^{a}$ \\
-Unseen colour pair & 83 & 95 & 70 & 50 & 50 & -- \\
-Predictor forecast & 92 & 95 & -- & -- & -- & -- \\
-After 3-step rollout (24 frames) & 93 & --$^{b}$ & -- & -- & -- & -- \\
-Shift: walls / random tokens & 0.20 / 0.04 & 0.24 / 0.04 & -- & -- & -- & -- \\
+36 frames after hiding & 75 & 95 & 88 & 50 & 52 & 53 \\
+Unseen colour pair & 83 & 95 & 70 & 50 & 50 & \\
 \bottomrule
 \end{tabular}
-\par\smallskip\footnotesize $^{a}$ End of clip (CUT3R state is read at fixed offsets; 83\% at the moment of hiding). $^{b}$ Not rolled out (teacher-space predictor output).
 \end{table}
 
-\lab{Last-seen results.} Table~\ref{tab:main} and Figure~\ref{fig:results}A show that the pretrained video encoders keep the binding through the hidden phase while the controls drop to chance as soon as the balls are hidden. V-JEPA 2.1 holds it best and generalises best to unseen colour pairs; VideoMAE matches it on trained pairs but generalises less well (70\%). The binding is not specific to latent prediction. CUT3R, whose past survives only in its recurrent state, carries the binding into the hidden phase (83\% at hiding), but it falls to 62\% within six frames and to chance by the end of the clip, which suggests that the long persistence of the windowed models reflects retrieval from visible frames still inside their input window. Transplanting the tokens of a single wall moves the forecast at that wall (0.17 for V-JEPA 2, 0.20 for V-JEPA 2.1) and barely elsewhere (at most 0.05).
+\begin{table}[h]
+\centering\small\setlength{\tabcolsep}{8pt}
+\caption{V-JEPA predictor on the last-seen set. Forecast shift: movement of the forecast's probe margin toward the swapped pairing (0 = unchanged, 1 = fully swapped) when hidden-phase tokens are transplanted from the matched clip. V-JEPA 2.1 is not rolled out because its predictor outputs teacher-space features.}
+\label{tab:pred}
+\begin{tabular}{lrr}
+\toprule
+ & V-JEPA 2 & V-JEPA 2.1 \\
+\midrule
+Binding decoded from the forecast (\%) & 92 & 95 \\
+Binding after a 3-step rollout, 24 frames (\%) & 93 & \\
+Forecast shift, tokens of both walls & 0.20 & 0.24 \\
+Forecast shift, as many random tokens & 0.04 & 0.04 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\lab{Last-seen results.} Table~\ref{tab:main} and Figure~\ref{fig:results}A show that the pretrained video encoders keep the binding through the hidden phase while the controls drop to chance as soon as the balls are hidden. V-JEPA 2.1 holds it best and generalises best to unseen colour pairs; VideoMAE matches it on trained pairs but generalises less well (70\%). The binding is not specific to latent prediction. CUT3R, whose past survives only in its recurrent state, carries the binding into the hidden phase (83\% at hiding), but it falls to 62\% within six frames and to chance by the end of the clip, which suggests that the long persistence of the windowed models reflects retrieval from visible frames still inside their input window. Table~\ref{tab:pred} summarises the predictor analyses. Transplanting the tokens of a single wall moves the forecast at that wall (0.17 for V-JEPA 2, 0.20 for V-JEPA 2.1) and barely elsewhere (at most 0.05).
 
 \begin{table}[h]
 \centering\small\setlength{\tabcolsep}{4pt}
-\caption{Tracking set (120 scenes). 2AFC accuracy (\%), linear / one-hidden-layer probe; permutation null mean 48--53\% in every cell. Encoders: final block, all tokens; CUT3R: recurrent state; SmolVLM2: layer 24, answer position. $^{*}$\,$p \le 0.04$ for both probes.}
+\caption{Tracking set (120 scenes). 2AFC accuracy (\%), linear / one-hidden-layer probe; permutation null mean 48--53\% in every cell. Encoders: final block, all tokens; CUT3R: recurrent state; SmolVLM2: layer 24, answer position. Bold: above the permutation null, $p \le 0.04$.}
 \label{tab:cross}
-\begin{tabular}{lccccc c}
+\begin{tabular}{lcccccc}
 \toprule
  & V-JEPA 2 & V-JEPA 2.1 & VideoMAE & Random & CUT3R & SmolVLM2 \\
 \midrule
 Main-set probe, transferred & 56 / 56 & 51 / 47 & 58 / 52 & 53 / 50 & 49 / 41 & 22 / 21 \\
-Probe trained on crossing clips & 68 / 77$^{*}$ & 58 / 75 & 66 / 75$^{*}$ & 52 / 57 & 58 / 52 & 90 / 98$^{*}$ \\
+Probe trained on crossing clips & \textbf{68} / \textbf{77} & 58 / \textbf{75} & \textbf{66} / \textbf{75} & 52 / 57 & 58 / 52 & \textbf{90} / \textbf{98} \\
 \midrule
-\multicolumn{7}{l}{Wall-A tokens only (encoders)} \\
-Probe trained on crossing clips & 58 / 63 & 61 / 62$^{*}$ & 65 / 67$^{*}$ & 51 / 51 & -- & -- \\
+\multicolumn{7}{l}{\emph{Wall-A tokens only}} \\
+Probe trained on crossing clips & 58 / \textbf{63} & \textbf{61} / \textbf{62} & \textbf{65} / \textbf{67} & 51 / 51 & & \\
 \bottomrule
 \end{tabular}
 \end{table}

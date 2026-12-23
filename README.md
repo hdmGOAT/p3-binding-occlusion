@@ -13,6 +13,10 @@ We test three model families from Direction 5: video encoders (V-JEPA 2, V-JEPA 
 - **Last-seen set (60 scenes).** Two balls roll behind two identical walls and stop there. In the matched clip the colours are swapped.
 - **Tracking set (120 scenes).** Each colour enters from a fixed side. The two clips differ only in whether each ball stops behind its near wall or crosses, unseen, to the far one. A memory of where each colour entered scores at chance.
 
+![Sample stimuli](paper/fig_scenes.png)
+
+*Top: a last-seen scene; P and Q swap the colours. Bottom: a tracking scene; in Y each ball crosses to the far wall while hidden. Frames outlined in blue are pixel-identical between the two clips.*
+
 ## Main results
 
 | | V-JEPA 2 | V-JEPA 2.1 | VideoMAE | DINOv2 (frame) | Random weights | CUT3R | SmolVLM2 |
@@ -39,7 +43,8 @@ results/          result files behind every number in the paper (JSON + logs)
 scripts/kubric/   scene generators (run inside the Kubric Docker image) and build driver
 scripts/probe/    feature extraction, probes, permutation tests, VLM and CUT3R read-outs
 scripts/run_all.sh        end-to-end reproduction
-scripts/make_figure.py    Figure 1 from results/ (no GPU)
+scripts/make_figure.py    results figure from results/ (no GPU)
+scripts/make_scene_figure.py  sample-stimuli figure (needs rendered scenes in out/)
 ```
 
 Rendered clips and features are not included. Clips are regenerated exactly from the seeds (seed = 1000 + scene id). The renderer's leak check confirms that matched hidden frames are pixel-identical.
@@ -68,7 +73,7 @@ bash scripts/run_all.sh
 
 **Individual pieces:**
 - `python scripts/probe/pair_robust.py --subset all` reruns the tracking-set table from extracted features.
-- `python scripts/make_figure.py` redraws Figure 1 from `results/`.
+- `python scripts/make_figure.py` redraws the results figure from `results/`.
 
 **Third-party models:**
 - V-JEPA 2-L and V-JEPA 2.1-L come via the `vjepa2` hub.

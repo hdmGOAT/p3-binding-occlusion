@@ -1,4 +1,4 @@
-"""Figure 1 of the P3 note from the result files in results/ (no GPU, no features needed).
+"""Results figure of the P3 note from the result files in results/ (no GPU, no features needed).
 
     python scripts/make_figure.py            # -> paper/fig_results.pdf
 """
