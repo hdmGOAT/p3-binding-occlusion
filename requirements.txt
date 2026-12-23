@@ -1,0 +1,11 @@
+# Analysis environment (tested: Python 3.11, CUDA GPU with 8 GB)
+torch>=2.5
+transformers>=4.50
+scikit-learn>=1.5
+scipy>=1.13
+numpy>=1.26
+pillow>=10
+matplotlib>=3.8
+# Rendering runs inside the Kubric Docker image (kubricdockerhub/kubruntu); no local install needed.
+# V-JEPA 2 / 2.1: clone https://github.com/facebookresearch/vjepa2 and set VJEPA2_ROOT (see README).
+# CUT3R: clone https://github.com/CUT3R/CUT3R into its own environment and set CUT3R_ROOT (see README).

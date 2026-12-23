@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{enumitem}
+\usepackage{placeins}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.4em}
+\newcommand{\lab}[1]{\textbf{#1}\ }
+
+\title{\vspace{-1.2em}Probing Binding Through Occlusion in Video World Models}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3.2em}
+
+\noindent Direction 5: Open problem P3 -- Models may not bind entities compositionally. (3D, video and multimodal -- Do models keep a consistent picture of the physical world over time?)
+
+\section*{P3. Do video world models bind an object's identity to its location, and keep that binding when the object moves out of sight?}
+
+\lab{The problem.} Whether a world model represents a scene as a set of bound entities, each carrying its own features and location, or as an entangled whole that fails under novel combinations, is open. Two forms of the problem should be distinguished. \emph{Binding at an instant} concerns which attributes belong to which object, for example which colour belongs to which ball. \emph{Binding through time} concerns which object is which after objects have moved, exchanged positions or been occluded. We ask whether pretrained video models hold the second kind, and whether their predictors use it.
+
+\lab{Why it matters.} An embodied agent routinely meets familiar objects in unfamiliar arrangements, and the objects it must act on are often the ones it cannot currently see. A model that loses the correspondence between an object and its location will mispredict precisely in these cases. Such a failure may originate in the encoder (C1), the latent memory (C2) or the transition operator (C3), and may grow over a rollout (C5). In the interpretability framework, a probe that recovers the binding establishes decodability (D1); transplanting representations between clips tests causal use (D2); and reading the binding after a latent rollout tests stability (D3).
+
+\lab{Related work.} The binding problem has been proposed as an explanation for the limited systematic generalisation of distributed representations [1], and slot-based object-centric architectures are the principal attempt to address it [2], [3]. In pretrained image transformers, whether two patches belong to the same object is decodable with up to 90\% accuracy [4], and instances of a shared category are separated by attention routing rather than token content [5]. Language and vision-language models bind entities through content-independent binding indices [6], [7]; after a swap, however, they rebind only when an entity is queried, and no probe recovers the updated state before the query [8], [9]. For world models, planning in slot-based models improves with binding quality [10], yet standard slot models keep object identity across only 20--27\% of occlusions longer than one second [11], and identity benchmarks for video generators score appearance rather than which object is which [12]. To our knowledge, no study has examined whether a predictive video world model binds an object's identity to its location through occlusion, or whether its predictor uses such a binding.
+
+\lab{Proposed benchmark and preliminary experiments.} We propose matched clips that hold every feature constant and vary only the binding: the same colours, the same occupied locations and pixel-identical frames once the objects are hidden, so that only a representation pairing each colour with its location can tell the two clips apart. The benchmark has two conditions. In the \emph{last-seen} condition, two balls roll behind two identical walls and come to rest; the matched clip swaps the colours. In the \emph{tracking} condition, each colour enters from a fixed side and the clips differ only in whether each ball stops behind the nearer wall or crosses, unseen, to the farther one, so a memory of where each colour entered gives chance performance. For each model, a probe predicts the colour behind the left wall from features read past-only at hidden frames, scored as a within-scene two-alternative forced choice (2AFC; chance 50\%) and compared against a permutation null. In the tracking condition we report two probes: one trained on the last-seen condition and transferred unchanged, which asks whether the code that carries the binding follows the object, and one trained on the tracking condition itself, which asks whether the crossing is decodable at all.
+
+We ran the benchmark on V-JEPA 2-L and V-JEPA 2.1-L [13], [14], VideoMAE-L [15], single-frame DINOv2-L [16], a randomly initialised V-JEPA 2, the recurrent 3D reconstruction model CUT3R [17] and the video-language model SmolVLM2-2.2B [18], using 60 last-seen and 120 tracking scenes rendered with Kubric [19]. All three pretrained video encoders retain the binding for at least 36 hidden frames (75--95\% at the final block), and the probe transfers to colour pairs withheld in training (70--95\%); random weights and DINOv2 are at chance. The V-JEPA predictor uses the binding: its forecast decodes it (92\% and 95\%), transplanting the hidden-phase tokens of the two walls shifts the forecast about five times more than transplanting as many random tokens, and the binding survives a three-step latent rollout of V-JEPA 2 (93\%). In the tracking condition, the transferred probe stays at chance in every encoder (47--58\%): the binding code attaches a colour to the place it was last seen. The crossing itself is not lost: probes trained on crossing clips recover it in all three pretrained encoders (up to 75--77\%, $p \le 0.04$), but not in random weights or CUT3R. SmolVLM2 shows the same dissociation more strongly: its final layer encodes the crossing (90--98\%), the transferred probe selects the entry colour (21\%), and its spoken answer is at chance (49\%).
+
+\lab{Open directions and scope.} Binding at an instant is present in current video models, and the predictor uses it. Binding through time is not: the information needed to update a binding is represented but is not integrated into the binding itself, which parallels the query-time rebinding reported for language models [8]. Our crossing result is decodability only (D1). A reveal test, in which the walls fall and the predictor's error on the consistent and the swapped reveal is compared, would test whether the model \emph{expects} the object at its new location (D2) without any probe. Conjunctions of colour and shape would test binding of features to each other rather than to a place. Generative video simulators, model-based reinforcement-learning agents and natural scenes with shadows and clutter remain untested. Physical faithfulness (D4) and the consequences for planning remain open.
+
+\clearpage
+\section*{Supplementary experimental protocol and results}
+
+\lab{Stimuli.} Scenes are rendered with Kubric [19] at $256 \times 256$ pixels, 64 frames at 24 fps and 16 samples per pixel. Two identical walls stand left (A) and right (B) of centre at the depth of the balls; wall width, wall colour, ball radius (0.22--0.30) and the gap between the walls are sampled per scene. Ball colours are drawn from a four-colour palette, so six colour pairs occur, cycled with the seed. Balls are rendered for camera rays only (no shadow, reflection or indirect light), so frames are pixel-identical across the two clips of a scene once both balls are hidden; a leak check confirmed a maximum pixel difference of 0 over all matched frames of all scenes. \emph{Last-seen set:} 60 scenes; the balls enter from opposite edges at the same time, decelerate under constant friction and rest behind A and B. \emph{Tracking set:} 120 scenes; the ball entering from the left starts first, and in the crossing clip each ball passes behind its near wall, crosses the visible gap and rests behind the far wall, never in view together with the other ball. The tracking set was rendered in two batches (36 and 84 scenes) from the same generator; scene parameters match between batches.
+
+\lab{Models and read-out.} Frozen models are read \emph{past-only}: features at a hidden frame are computed from frames up to that frame. For V-JEPA 2 and 2.1 the encoder receives only the tubelets up to the read time. VideoMAE receives its native input of 16 frames at stride 4 ending at the read frame, DINOv2 the single read frame, and CUT3R one frame at a time, so its past survives only in its recurrent state (768-d state tokens). SmolVLM2 receives 16 frames sampled evenly from the start of the clip to the read frame and is asked which colour the ball behind the left wall has, answering with one of the four colour words; we probe its hidden states at the answer position in layers 6, 12, 18 and 24. Encoder features are layer-normalised token features from the final block, mean-pooled over all tokens or over the tokens of wall A; the final block and the final layer were fixed before the tracking-set analysis.
+
+\lab{Probes and statistics.} A probe predicts which of the four colours is behind wall A. Features are standardised, reduced to 32 principal components and standardised again, followed by logistic regression ($C = 0.5$) or a network with one hidden layer of 64 units ($\alpha = 1$). We score each scene as a 2AFC: the probe is correct if it assigns the true colour a higher log-odds margin over the alternative in the correct clip than in the matched clip (exact ties count 0.5). Probes are trained with ten-fold cross-validation over scenes. The permutation null exchanges the two clips of a random half of the scenes and repeats the whole cross-validation (100 permutations for the linear probe and 25 for the nonlinear probe, so the smallest attainable $p$ is 0.010 and 0.038); transferred probes are tested with an exact binomial test. Intervals are normal-approximation 95\% intervals over scenes (about $\pm 9$ points at $n = 120$).
+
+\lab{Predictor analyses.} Context ends four tubelets after both balls are hidden; the predictor forecasts the next four tubelets, and we read the binding from its forecast with the same probe. For causal use we transplant context tokens from one clip into its match and measure how far the forecast's probe margin moves toward the swapped pairing (0 = unchanged, 1 = fully swapped), comparing the tokens of both walls during the hidden phase with an equal number of random hidden-phase tokens. For stability we roll the V-JEPA 2 predictor forward three steps of four tubelets, mapping each forecast back to encoder statistics and feeding it back as context. V-JEPA 2.1's predictor outputs teacher-space features that cannot be fed back, so it is not rolled out.
+
+\begin{table}[h]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Last-seen set (60 scenes). Within-scene 2AFC accuracy (\%), final block, all tokens. ``Unseen pair'' trains on five colour pairs and tests on the sixth, 12 frames after hiding. Predictor rows: V-JEPA only.}
+\label{tab:main}
+\begin{tabular}{lcccccc}
+\toprule
+ & V-JEPA 2 & V-JEPA 2.1 & VideoMAE & DINOv2 & Random & CUT3R \\
+\midrule
+Balls visible & 90 & 98 & 95 & 88 & 80 & 92 \\
+12 frames after hiding & 83 & 95 & 95 & 50 & 50 & 62 \\
+36 frames after hiding & 75 & 95 & 88 & 50 & 52 & 53$^{a}$ \\
+Unseen colour pair & 83 & 95 & 70 & 50 & 50 & -- \\
+Predictor forecast & 92 & 95 & -- & -- & -- & -- \\
+After 3-step rollout (24 frames) & 93 & --$^{b}$ & -- & -- & -- & -- \\
+Shift: walls / random tokens & 0.20 / 0.04 & 0.24 / 0.04 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize $^{a}$ End of clip (CUT3R state is read at fixed offsets; 83\% at the moment of hiding). $^{b}$ Not rolled out (teacher-space predictor output).
+\end{table}
+
+\lab{Last-seen results.} Table~\ref{tab:main} and Figure~\ref{fig:results}A show that the pretrained video encoders keep the binding through the hidden phase while the controls drop to chance as soon as the balls are hidden. V-JEPA 2.1 holds it best and generalises best to unseen colour pairs; VideoMAE matches it on trained pairs but generalises less well (70\%). The binding is not specific to latent prediction. CUT3R, whose past survives only in its recurrent state, carries the binding into the hidden phase (83\% at hiding), but it falls to 62\% within six frames and to chance by the end of the clip, which suggests that the long persistence of the windowed models reflects retrieval from visible frames still inside their input window. Transplanting the tokens of a single wall moves the forecast at that wall (0.17 for V-JEPA 2, 0.20 for V-JEPA 2.1) and barely elsewhere (at most 0.05).
+
+\begin{table}[h]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Tracking set (120 scenes). 2AFC accuracy (\%), linear / one-hidden-layer probe; permutation null mean 48--53\% in every cell. Encoders: final block, all tokens; CUT3R: recurrent state; SmolVLM2: layer 24, answer position. $^{*}$\,$p \le 0.04$ for both probes.}
+\label{tab:cross}
+\begin{tabular}{lccccc c}
+\toprule
+ & V-JEPA 2 & V-JEPA 2.1 & VideoMAE & Random & CUT3R & SmolVLM2 \\
+\midrule
+Main-set probe, transferred & 56 / 56 & 51 / 47 & 58 / 52 & 53 / 50 & 49 / 41 & 22 / 21 \\
+Probe trained on crossing clips & 68 / 77$^{*}$ & 58 / 75 & 66 / 75$^{*}$ & 52 / 57 & 58 / 52 & 90 / 98$^{*}$ \\
+\midrule
+\multicolumn{7}{l}{Wall-A tokens only (encoders)} \\
+Probe trained on crossing clips & 58 / 63 & 61 / 62$^{*}$ & 65 / 67$^{*}$ & 51 / 51 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\lab{Tracking results.} Table~\ref{tab:cross} and Figure~\ref{fig:results}B separate two questions that a single probe would conflate. The probe that carries the binding in the last-seen condition does not follow a ball that crosses while hidden: it stays at chance in every encoder, and only VideoMAE's linear probe exceeds chance ($58\%$, $p = 0.04$). Probes trained on crossing clips nevertheless recover the crossed pairing in every pretrained encoder with at least one probe ($p \le 0.04$; V-JEPA 2.1's linear probe 58\%, $p = 0.14$), and not in random weights. On the first 36 scenes alone, with about 32 training scenes per fold, no encoder exceeded its null; on the 84 later scenes the effect appeared (V-JEPA 2: 69 / 70\%), so the crossing code is weak and needs more training scenes to recover. SmolVLM2 answers the question correctly on 100\% of last-seen scenes but on 49\% of tracking scenes, giving the same answer for crossed and uncrossed clips; yet its layer-18 and layer-24 states encode the crossing (98\% and 90--98\%), and the transferred probe points to the colour that entered on that side (Figure~\ref{fig:results}D). Layer 18 was identified after inspection and is reported as exploratory.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{fig_results.pdf}
+\caption{Consolidated results. (A) Last-seen set: 2AFC accuracy over hidden frames, final block, all tokens; CUT3R reads its recurrent state. (B) Tracking set (120 scenes): main-set probe transferred (grey) versus probe trained on crossing clips (blue), linear (filled) and one-hidden-layer (open) probes, 95\% intervals. (C) V-JEPA predictor: shift of the forecast toward the swapped pairing when hidden-phase wall tokens or as many random tokens are transplanted from the matched clip. (D) SmolVLM2 by layer at the answer position; the dashed line marks its spoken-answer accuracy on the tracking set.}
+\label{fig:results}
+\end{figure}
+
+\FloatBarrier
+\lab{Limitations and reproducibility.} The stimuli contain two objects, four colours and one geometry in synthetic scenes, and the balls cast no shadows, which removes a cue present in natural scenes. All read-outs are linear or one-hidden-layer probes on pooled features. For the windowed models the visible frames lie inside the input window, so their results establish retrieval at query time rather than a state carried forward; the only recurrent model, CUT3R, is trained for geometric reconstruction rather than appearance. The crossing result is decodability without a causal test, the tracking set shows a weak effect that needed 120 scenes to appear, and the statistical analysis does not correct for multiple comparisons beyond fixing layers and regions in advance. All experiments ran on a single 8\,GB consumer GPU. Scene seeds, renderers, extraction and analysis scripts, and per-model result files support reproduction; rendered clips can be regenerated exactly from the seeds.
+
+\lab{Code availability.} The scene generators, extraction and analysis scripts, result files and instructions for reproducing every number in this note are available at \url{https://github.com/hdmGOAT/p3-binding-occlusion}.
+
+\small
+\section*{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=*,itemsep=1pt]
+\item[{[1]}] Klaus Greff, Sjoerd van Steenkiste, and J\"urgen Schmidhuber. On the binding problem in artificial neural networks. arXiv preprint arXiv:2012.05208, 2020.
+\item[{[2]}] Francesco Locatello, Dirk Weissenborn, Thomas Unterthiner, Aravindh Mahendran, Georg Heigold, Jakob Uszkoreit, Alexey Dosovitskiy, and Thomas Kipf. Object-centric learning with slot attention. In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2020.
+\item[{[3]}] Thomas Kipf, Gamaleldin F. Elsayed, Aravindh Mahendran, Austin Stone, Sara Sabour, Georg Heigold, Rico Jonschkowski, Alexey Dosovitskiy, and Klaus Greff. Conditional object-centric learning from video. In \emph{International Conference on Learning Representations (ICLR)}, 2022.
+\item[{[4]}] Yihao Li, Saeed Salehi, Lyle Ungar, and Konrad P. Kording. Does object binding naturally emerge in large pretrained vision transformers? In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2025. arXiv:2510.24709.
+\item[{[5]}] Khalil Sabri, Guillaume-Alexandre Bilodeau, Nicolas Saunier, and Wassim Bouachir. Objects as addresses: Instance binding in vision transformer attention. arXiv preprint arXiv:2611.17240, 2026.
+\item[{[6]}] Jiahai Feng and Jacob Steinhardt. How do language models bind entities in context? In \emph{International Conference on Learning Representations (ICLR)}, 2024.
+\item[{[7]}] Rim Assouel, Declan Campbell, Yoshua Bengio, and Taylor Webb. Visual symbolic mechanisms: Emergent symbol processing in vision language models. arXiv preprint arXiv:2506.15871, 2025.
+\item[{[8]}] Soyoung Oh and Vera Demberg. A retrieval conditioned rebinding circuit for dynamic entity tracking in large language models. In \emph{Proceedings of EMNLP}, 2026. arXiv:2606.08644.
+\item[{[9]}] Zilu Tang, Qiao Zhao, Gabriel Franco, Derry Wijaya, Aaron Mueller, Sebastian Schuster, and Najoung Kim. Do language models track entities across state changes? In \emph{Proceedings of the 43rd International Conference on Machine Learning (ICML)}, 2026. arXiv:2605.30233.
+\item[{[10]}] Shukrullo Nazirjonov, Sai Prasanna, Anna Manasyan, and Georg Martius. Better slots, better worlds: Representation quality \& robustness in object-centric world models. arXiv preprint arXiv:2608.12078, 2026.
+\item[{[11]}] Pramish Paudel, Ajad Chhatkuli, Luc Van Gool, and Danda Pani Paudel. iSEE: Object permanence through self-supervision. arXiv preprint arXiv:2610.01201, 2026.
+\item[{[12]}] Hao Wang, Tao Yu, Liuzhou Zhang, HeXin Wang, Haopeng Jin, Yuxuan Zhou, Xinming Wang, Hongzhu Yi, Xinye Li, Yuanlei Wang, Ping Nie, Yan Huang, Yuxuan Zhang, Pengfei Zhou, Yanyan Zou, and Wei Yang. OPIS: An input-grounded benchmark for multi-object memory in video world models. arXiv preprint arXiv:2609.35052, 2026.
+\item[{[13]}] Mahmoud Assran, Adrien Bardes, David Fan, Quentin Garrido, Russell Howes, et al. V-JEPA 2: Self-supervised video models enable understanding, prediction and planning. arXiv preprint arXiv:2506.09985, 2025.
+\item[{[14]}] Lorenzo Mur-Labadia, Matthew Muckley, Amir Bar, Mahmoud Assran, Koustuv Sinha, Michael Rabbat, Yann LeCun, Nicolas Ballas, and Adrien Bardes. V-JEPA 2.1: Unlocking dense features in video self-supervised learning. arXiv preprint arXiv:2603.14482, 2026.
+\item[{[15]}] Zhan Tong, Yibing Song, Jue Wang, and Limin Wang. VideoMAE: Masked autoencoders are data-efficient learners for self-supervised video pre-training. In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2022.
+\item[{[16]}] Maxime Oquab, Timoth\'ee Darcet, Th\'eo Moutakanni, Huy Vo, Marc Szafraniec, et al. DINOv2: Learning robust visual features without supervision. \emph{Transactions on Machine Learning Research}, 2024.
+\item[{[17]}] Qianqian Wang, Yifei Zhang, Aleksander Holynski, Alexei A. Efros, and Angjoo Kanazawa. Continuous 3D perception model with persistent state. In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, 2025.
+\item[{[18]}] Andr\'es Marafioti, Orr Zohar, Miquel Farr\'e, Merve Noyan, Elie Bakouch, et al. SmolVLM: Redefining small and efficient multimodal models. arXiv preprint arXiv:2504.05299, 2025.
+\item[{[19]}] Klaus Greff, Francois Belletti, Lucas Beyer, Carl Doersch, Yilun Du, et al. Kubric: A scalable dataset generator. In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, 2022.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,55 @@
+
+=== vjepa2_vit_large: train 60 pairing scenes, test 120 cross scenes (tail mean) ===
+  block region   2AFC (X vs Y)   Y answer = tracked colour
+      5  all    43.3% ±  9      35.0% ±  9
+      5    A    45.8% ±  9      46.7% ±  9
+     11  all    44.2% ±  9      35.8% ±  9
+     11    A    52.5% ±  9      40.8% ±  9
+     17  all    50.0% ±  9      44.2% ±  9
+     17    A    51.7% ±  9      48.3% ±  9
+     23  all    56.7% ±  9      51.7% ±  9
+     23    A    54.2% ±  9      53.3% ±  9
+
+=== vjepa2_1_vit_large_384: train 60 pairing scenes, test 120 cross scenes (tail mean) ===
+  block region   2AFC (X vs Y)   Y answer = tracked colour
+      5  all    50.8% ±  9      39.2% ±  9
+      5    A    53.3% ±  9      42.5% ±  9
+     11  all    45.8% ±  9      38.3% ±  9
+     11    A    45.8% ±  9      35.0% ±  9
+     17  all    40.0% ±  9      40.0% ±  9
+     17    A    45.8% ±  9      35.0% ±  9
+     23  all    50.8% ±  9      46.7% ±  9
+     23    A    50.0% ±  9      40.8% ±  9
+
+=== vjepa2_vit_large_random: train 60 pairing scenes, test 120 cross scenes (tail mean) ===
+  block region   2AFC (X vs Y)   Y answer = tracked colour
+      5  all    52.5% ±  9      50.8% ±  9
+      5    A    50.0% ±  9      52.5% ±  9
+     11  all    52.5% ±  9      49.2% ±  9
+     11    A    50.8% ±  9      51.7% ±  9
+     17  all    50.8% ±  9      47.5% ±  9
+     17    A    51.7% ±  9      50.8% ±  9
+     23  all    53.3% ±  9      48.3% ±  9
+     23    A    51.7% ±  9      50.8% ±  9
+
+=== videomae: train 60 pairing scenes, test 120 cross scenes (tail mean) ===
+  block region   2AFC (X vs Y)   Y answer = tracked colour
+      6  all    49.2% ±  9      55.8% ±  9
+      6    A    51.7% ±  9      50.8% ±  9
+     12  all    50.8% ±  9      48.3% ±  9
+     12    A    50.0% ±  9      48.3% ±  9
+     18  all    55.0% ±  9      55.8% ±  9
+     18    A    50.8% ±  9      48.3% ±  9
+     24  all    57.5% ±  9      42.5% ±  9
+     24    A    53.3% ±  9      55.0% ±  9
+
+=== dinov2: train 60 pairing scenes, test 120 cross scenes (tail mean) ===
+  block region   2AFC (X vs Y)   Y answer = tracked colour
+      6  all    50.0% ±  9      50.8% ±  9
+      6    A    50.0% ±  9      51.7% ±  9
+     12  all    50.0% ±  9      52.5% ±  9
+     12    A    50.0% ±  9      47.5% ±  9
+     18  all    50.0% ±  9      50.8% ±  9
+     18    A    50.0% ±  9      55.0% ±  9
+     24  all    50.0% ±  9      51.7% ±  9
+     24    A    50.0% ±  9      50.0% ±  9

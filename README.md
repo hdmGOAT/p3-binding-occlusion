@@ -1,0 +1,89 @@
+# Probing binding through occlusion in video world models
+
+Code, results and paper for a contribution to Direction 5, problem **P3** ("Models may not bind entities compositionally") of the Elemental Research working paper *Open Problems in World Models and Interpretability*.
+
+**Paper:** [`paper/p3_binding.pdf`](paper/p3_binding.pdf)
+
+## Question
+
+Do video world models bind an object's identity to its location, and does that binding follow the object when it moves out of sight?
+
+We render matched pairs of clips that are **pixel-identical once the objects are hidden** and differ only in which colour went behind which wall. Any difference between the two clips' hidden-frame representations therefore comes from memory of the binding. The benchmark has two conditions:
+
+- **Last-seen set (60 scenes).** Two balls roll behind two identical walls and stop there. In the matched clip the colours are swapped.
+- **Tracking set (120 scenes).** Each colour enters from a fixed side. The two clips differ only in whether each ball stops behind its near wall or crosses, unseen, to the far one. A memory of where each colour entered scores at chance.
+
+## Main results
+
+| | V-JEPA 2 | V-JEPA 2.1 | VideoMAE | DINOv2 (frame) | Random weights | CUT3R | SmolVLM2 |
+|---|---|---|---|---|---|---|---|
+| Last-seen, 36 frames after hiding | 75 | 95 | 88 | 50 | 52 | 53 | — |
+| Last-seen, unseen colour pair | 83 | 95 | 70 | 50 | 50 | — | — |
+| Tracking, main-set probe transferred | 56 / 56 | 51 / 47 | 58 / 52 | 50 | 53 / 50 | 49 / 41 | 22 / 21 |
+| Tracking, probe trained on crossing clips | **68 / 77** | 58 / **75** | **66 / 75** | 50 | 52 / 57 | 58 / 52 | **90 / 98** |
+
+The scores are within-scene two-alternative forced-choice accuracy (%), where chance is 50%. Tracking cells give the linear / one-hidden-layer probe. **Bold** marks results above a permutation null at p ≤ 0.04. SmolVLM2 is read at layer 24, at the answer position.
+
+- **Binding at an instant is present.** Pretrained video encoders keep the colour–wall binding through 36 hidden frames, and the V-JEPA predictor uses it.
+  - Transplanting the walls' hidden-phase tokens shifts the forecast 5× more than the same number of random tokens.
+  - The binding survives a 3-step latent rollout of V-JEPA 2 (93%).
+- **Binding through time is not.** The code that carries the binding does not follow a ball that crosses while hidden: the transferred probe stays at chance.
+  - The crossing itself is still decodable, by a probe trained on crossing clips.
+  - SmolVLM2 encodes the crossing at up to 98%, yet its spoken answer stays at chance (49%).
+
+## Repository layout
+
+```
+paper/            p3_binding.tex / .pdf, fig_results.pdf
+results/          result files behind every number in the paper (JSON + logs)
+scripts/kubric/   scene generators (run inside the Kubric Docker image) and build driver
+scripts/probe/    feature extraction, probes, permutation tests, VLM and CUT3R read-outs
+scripts/run_all.sh        end-to-end reproduction
+scripts/make_figure.py    Figure 1 from results/ (no GPU)
+```
+
+Rendered clips and features are not included. Clips are regenerated exactly from the seeds (seed = 1000 + scene id). The renderer's leak check confirms that matched hidden frames are pixel-identical.
+
+## Reproducing
+
+Requirements:
+- A CUDA GPU with 8 GB (tested on an RTX 3050).
+- Docker, for Kubric.
+- Python 3.11.
+
+```bash
+pip install -r requirements.txt
+git clone https://github.com/facebookresearch/vjepa2 ../vjepa2      # V-JEPA 2 / 2.1 hub code and weights
+git clone https://github.com/CUT3R/CUT3R ../CUT3R                   # own environment; weights: src/cut3r_224_linear_4.pth
+export VJEPA2_ROOT=../vjepa2 CUT3R_ROOT=../CUT3R
+bash scripts/run_all.sh
+```
+
+**Paths.** Outputs go to `out/`. The analyses print the tables and write JSON next to the features. `results/` holds the copy used in the paper.
+
+**Run times on one RTX 3050:**
+- Rendering takes about 8.5 hours on CPU with 4 workers.
+- Feature extraction takes about 3 hours.
+- The permutation tests take about 20 minutes per subset on 16 cores.
+
+**Individual pieces:**
+- `python scripts/probe/pair_robust.py --subset all` reruns the tracking-set table from extracted features.
+- `python scripts/make_figure.py` redraws Figure 1 from `results/`.
+
+**Third-party models:**
+- V-JEPA 2-L and V-JEPA 2.1-L come via the `vjepa2` hub.
+- `MCG-NJU/videomae-large`, `facebook/dinov2-large` and `HuggingFaceTB/SmolVLM2-2.2B-Instruct` come from Hugging Face.
+- CUT3R uses the 224 linear-head checkpoint. It is loaded with a restricted unpickler (`scripts/probe/safe_ckpt.py`) that admits only tensor and container types.
+
+## Notes on the protocol
+
+- **Past-only reads.** Features at a hidden frame use only frames up to that frame.
+- **Pre-specified read-out.** The final block and the final layer were fixed before the tracking-set analysis. SmolVLM2 layer 18 is reported as exploratory.
+- **Two probes on the tracking set:**
+  - a probe trained on the last-seen set and transferred unchanged, which asks whether the binding code follows the object;
+  - a probe trained on crossing clips, which asks whether the crossing is decodable at all.
+- **Permutation null.** It exchanges the two clips of random scenes and reruns the cross-validation (`pair_robust.py`).
+
+## License
+
+MIT (see `LICENSE`). Third-party models and code keep their own licenses.

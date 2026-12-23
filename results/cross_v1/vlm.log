@@ -1,0 +1,125 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/657 [00:00<?, ?it/s]Loading weights:   0%|          | 1/657 [00:03<35:32,  3.25s/it]Loading weights:   0%|          | 3/657 [00:03<10:37,  1.03it/s]Loading weights:   4%|▍         | 25/657 [00:03<00:52, 12.03it/s]Loading weights:   5%|▌         | 33/657 [00:04<00:49, 12.48it/s]Loading weights:   6%|▌         | 41/657 [00:04<00:47, 12.88it/s]Loading weights:   7%|▋         | 48/657 [00:05<00:38, 15.86it/s]Loading weights:   8%|▊         | 52/657 [00:05<00:44, 13.60it/s]Loading weights:   9%|▉         | 59/657 [00:06<00:44, 13.37it/s]Loading weights:  10%|█         | 68/657 [00:06<00:42, 14.02it/s]Loading weights:  11%|█▏        | 75/657 [00:06<00:33, 17.26it/s]Loading weights:  12%|█▏        | 78/657 [00:07<00:43, 13.43it/s]Loading weights:  13%|█▎        | 83/657 [00:07<00:34, 16.48it/s]Loading weights:  13%|█▎        | 86/657 [00:08<00:51, 11.07it/s]Loading weights:  14%|█▍        | 95/657 [00:08<00:46, 12.10it/s]Loading weights:  16%|█▌        | 102/657 [00:08<00:34, 16.15it/s]Loading weights:  16%|█▌        | 105/657 [00:09<00:46, 11.95it/s]Loading weights:  17%|█▋        | 111/657 [00:09<00:34, 15.78it/s]Loading weights:  17%|█▋        | 114/657 [00:10<00:44, 12.16it/s]Loading weights:  18%|█▊        | 119/657 [00:10<00:35, 15.17it/s]Loading weights:  19%|█▊        | 122/657 [00:10<00:45, 11.85it/s]Loading weights:  19%|█▉        | 124/657 [00:11<00:50, 10.48it/s]Loading weights:  20%|█▉        | 131/657 [00:11<00:47, 10.98it/s]Loading weights:  20%|██        | 133/657 [00:11<00:49, 10.67it/s]Loading weights:  21%|██▏       | 140/657 [00:12<00:47, 10.87it/s]Loading weights:  22%|██▏       | 142/657 [00:12<00:49, 10.49it/s]Loading weights:  23%|██▎       | 149/657 [00:13<01:03,  8.03it/s]Loading weights:  23%|██▎       | 151/657 [00:14<00:59,  8.44it/s]Loading weights:  24%|██▍       | 158/657 [00:14<00:38, 12.93it/s]Loading weights:  25%|██▍       | 161/657 [00:14<00:36, 13.73it/s]Loading weights:  29%|██▉       | 191/657 [00:14<00:10, 45.62it/s]Loading weights:  31%|███       | 203/657 [00:14<00:08, 51.60it/s]Loading weights:  32%|███▏      | 211/657 [00:17<00:47,  9.32it/s]Loading weights:  35%|███▍      | 227/657 [00:18<00:29, 14.68it/s]Loading weights:  42%|████▏     | 277/657 [00:18<00:10, 37.95it/s]Loading weights:  45%|████▌     | 297/657 [00:18<00:08, 40.56it/s]Loading weights:  52%|█████▏    | 341/657 [00:18<00:04, 65.21it/s]Loading weights:  58%|█████▊    | 381/657 [00:18<00:02, 94.05it/s]Loading weights:  71%|███████▏  | 469/657 [00:19<00:01, 181.10it/s]Loading weights:  91%|█████████ | 597/657 [00:19<00:00, 313.75it/s]Loading weights: 100%|█████████▉| 655/657 [00:19<00:00, 207.23it/s]Loading weights: 100%|██████████| 657/657 [00:19<00:00, 33.35it/s] 
+scene 1/120 0000_D10 vis 2AFC 1 tail 2AFC 1 (6s/scene)
+scene 2/120 0001_D10 vis 2AFC 1 tail 2AFC 0 (6s/scene)
+scene 3/120 0002_D10 vis 2AFC 0 tail 2AFC 1 (6s/scene)
+scene 4/120 0003_D10 vis 2AFC 0 tail 2AFC 1 (5s/scene)
+scene 5/120 0004_D10 vis 2AFC 1 tail 2AFC 0 (5s/scene)
+scene 6/120 0005_D10 vis 2AFC 1 tail 2AFC 0 (5s/scene)
+scene 7/120 0006_D10 vis 2AFC 1 tail 2AFC 1 (4s/scene)
+scene 8/120 0007_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 9/120 0008_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 10/120 0009_D10 vis 2AFC 1 tail 2AFC 1 (4s/scene)
+scene 11/120 0010_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 12/120 0011_D10 vis 2AFC 1 tail 2AFC 1 (4s/scene)
+scene 13/120 0012_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 14/120 0013_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 15/120 0014_D10 vis 2AFC 1 tail 2AFC 1 (4s/scene)
+scene 16/120 0015_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 17/120 0016_D10 vis 2AFC 0 tail 2AFC 1 (4s/scene)
+scene 18/120 0017_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 19/120 0018_D10 vis 2AFC 1 tail 2AFC 1 (4s/scene)
+scene 20/120 0019_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 21/120 0020_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 22/120 0021_D10 vis 2AFC 0 tail 2AFC 1 (4s/scene)
+scene 23/120 0022_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 24/120 0023_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 25/120 0024_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 26/120 0025_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 27/120 0026_D10 vis 2AFC 1 tail 2AFC 1 (4s/scene)
+scene 28/120 0027_D10 vis 2AFC 1 tail 2AFC 1 (4s/scene)
+scene 29/120 0028_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 30/120 0029_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 31/120 0030_D10 vis 2AFC 0 tail 2AFC 1 (4s/scene)
+scene 32/120 0031_D10 vis 2AFC 0 tail 2AFC 1 (4s/scene)
+scene 33/120 0032_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 34/120 0033_D10 vis 2AFC 1 tail 2AFC 1 (4s/scene)
+scene 35/120 0034_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 36/120 0035_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 37/120 0036_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 38/120 0037_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 39/120 0038_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 40/120 0039_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 41/120 0040_D10 vis 2AFC 0 tail 2AFC 1 (4s/scene)
+scene 42/120 0041_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 43/120 0042_D10 vis 2AFC 1 tail 2AFC 1 (4s/scene)
+scene 44/120 0043_D10 vis 2AFC 1 tail 2AFC 1 (4s/scene)
+scene 45/120 0044_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 46/120 0045_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 47/120 0046_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 48/120 0047_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 49/120 0048_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 50/120 0049_D10 vis 2AFC 1 tail 2AFC 1 (4s/scene)
+scene 51/120 0050_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 52/120 0051_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 53/120 0052_D10 vis 2AFC 0 tail 2AFC 1 (4s/scene)
+scene 54/120 0053_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 55/120 0054_D10 vis 2AFC 0 tail 2AFC 1 (4s/scene)
+scene 56/120 0055_D10 vis 2AFC 1 tail 2AFC 1 (4s/scene)
+scene 57/120 0056_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 58/120 0057_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 59/120 0058_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 60/120 0059_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 61/120 0060_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 62/120 0061_D10 vis 2AFC 0 tail 2AFC 1 (4s/scene)
+scene 63/120 0062_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 64/120 0063_D10 vis 2AFC 1 tail 2AFC 1 (4s/scene)
+scene 65/120 0064_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 66/120 0065_D10 vis 2AFC 0 tail 2AFC 1 (4s/scene)
+scene 67/120 0066_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 68/120 0067_D10 vis 2AFC 0 tail 2AFC 1 (4s/scene)
+scene 69/120 0068_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 70/120 0069_D10 vis 2AFC 0 tail 2AFC 1 (4s/scene)
+scene 71/120 0070_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 72/120 0071_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 73/120 0072_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 74/120 0073_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 75/120 0074_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 76/120 0075_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 77/120 0076_D10 vis 2AFC 0 tail 2AFC 1 (4s/scene)
+scene 78/120 0077_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 79/120 0078_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 80/120 0079_D10 vis 2AFC 0 tail 2AFC 1 (4s/scene)
+scene 81/120 0080_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 82/120 0081_D10 vis 2AFC 1 tail 2AFC 1 (4s/scene)
+scene 83/120 0082_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 84/120 0083_D10 vis 2AFC 1 tail 2AFC 1 (4s/scene)
+scene 85/120 0084_D10 vis 2AFC 0 tail 2AFC 1 (4s/scene)
+scene 86/120 0085_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 87/120 0086_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 88/120 0087_D10 vis 2AFC 1 tail 2AFC 1 (4s/scene)
+scene 89/120 0088_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 90/120 0089_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 91/120 0090_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 92/120 0091_D10 vis 2AFC 1 tail 2AFC 1 (4s/scene)
+scene 93/120 0092_D10 vis 2AFC 0 tail 2AFC 1 (4s/scene)
+scene 94/120 0093_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 95/120 0094_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 96/120 0095_D10 vis 2AFC 1 tail 2AFC 1 (4s/scene)
+scene 97/120 0096_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 98/120 0097_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 99/120 0098_D10 vis 2AFC 0 tail 2AFC 1 (4s/scene)
+scene 100/120 0099_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 101/120 0100_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 102/120 0101_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 103/120 0102_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 104/120 0103_D10 vis 2AFC 1 tail 2AFC 1 (4s/scene)
+scene 105/120 0104_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 106/120 0105_D10 vis 2AFC 1 tail 2AFC 1 (4s/scene)
+scene 107/120 0106_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 108/120 0107_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 109/120 0108_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 110/120 0109_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 111/120 0110_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 112/120 0111_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 113/120 0112_D10 vis 2AFC 0 tail 2AFC 1 (4s/scene)
+scene 114/120 0113_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 115/120 0114_D10 vis 2AFC 1 tail 2AFC 1 (4s/scene)
+scene 116/120 0115_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 117/120 0116_D10 vis 2AFC 1 tail 2AFC 0 (4s/scene)
+scene 118/120 0117_D10 vis 2AFC 0 tail 2AFC 0 (4s/scene)
+scene 119/120 0118_D10 vis 2AFC 1 tail 2AFC 1 (4s/scene)
+scene 120/120 0119_D10 vis 2AFC 0 tail 2AFC 1 (4s/scene)
+vis: 2AFC 43.3% (n=120), answer accuracy 100.0%
+tail: 2AFC 35.8% (n=120), answer accuracy 48.8%
+-> out/cross_v1/vlm_smolvlm2.json
