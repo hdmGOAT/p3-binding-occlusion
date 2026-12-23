@@ -21,6 +21,7 @@ P3 asks whether world models represent scenes as bound, reusable objects. For a 
   - Removing it from the hidden phase, or from the visible history, halves the binding in the forecast; keeping it only in the wall tokens leaves 4–5%.
   - Transplanting the walls' tokens moves the forecast 5× more than random tokens.
   - The binding survives a 24-frame latent rollout.
+  - But when the walls fall, the forecast does not favour the true arrangement over the swapped one (V-JEPA 2, causal targets): the binding is in the forecast without shaping what it expects to see.
 - **Q3: No.** When a ball crosses to the other wall in full view, the binding code does not follow it, not even to where it was last seen.
   - The crossing itself is still represented: it can be decoded from all three video encoders, and from SmolVLM2 at 98%.
   - SmolVLM2's spoken answer is still at chance.

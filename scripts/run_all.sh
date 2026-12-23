@@ -23,6 +23,10 @@ $PY scripts/probe/pair_rollout.py out/pair_v1
 $PY scripts/probe/pair_ablate.py out/pair_v1 --model vjepa2_vit_large --res 256
 $PY scripts/probe/pair_ablate.py out/pair_v1 --model vjepa2_1_vit_large_384 --res 384
 $PY scripts/probe/pair_ablate.py out/pair_v1 --analyze vjepa2_vit_large vjepa2_1_vit_large_384
+# reveal test (walls fall): render the reveal extension from the static set's seeds, then score
+$PY scripts/kubric/multi_build.py --root out/pair_reveal_v1 --seeds_from out/pair_v1 --script pair_scene.py --durations 16 --per_duration 60 --workers 4 --spp 16 --extra "--reveal_hold 12"
+$PY scripts/probe/pair_reveal.py out/pair_reveal_v1 --model vjepa2_vit_large --res 256
+$PY scripts/probe/pair_reveal.py out/pair_reveal_v1 --analyze vjepa2_vit_large
 (cd "$CUT3R_ROOT" && .venv/bin/python "$OLDPWD/scripts/probe/pair_cut3r.py")   # CUT3R's own environment
 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $PY scripts/probe/pair_vlm.py out/pair_v1 --frames 16
 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $PY scripts/probe/pair_vlm.py out/cross_v1 --vars X,Y --frames 16
