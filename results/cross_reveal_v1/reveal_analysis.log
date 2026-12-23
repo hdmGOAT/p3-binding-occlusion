@@ -1,0 +1,93 @@
+=== vjepa2_vit_large: 88 scenes (X vs Y) ===
+  [full targets] difference between the two clips' targets: hidden, pixel-identical tubelets 253.28; walls down 217.82 (ratio 1.16)
+    context ends 3 tubelets before the walls move, region zone:
+      pre-reveal     dS  +2.714 ± 0.108 x1e-3  (+0.46% of the error)  scenes > 0: 100%  p = 3.7e-16
+      walls falling  dS  +1.380 ± 0.051 x1e-3  (+0.21% of the error)  scenes > 0: 100%  p = 3.7e-16
+      walls down     dS  +0.929 ± 0.068 x1e-3  (+0.14% of the error)  scenes > 0:  96%  p = 2.5e-12
+    context ends 3 tubelets before the walls move, region all:
+      pre-reveal     dS  +2.608 ± 0.094 x1e-3  (+0.46% of the error)  scenes > 0: 100%  p = 3.7e-16
+      walls falling  dS  +1.792 ± 0.060 x1e-3  (+0.29% of the error)  scenes > 0: 100%  p = 3.7e-16
+      walls down     dS  +1.532 ± 0.068 x1e-3  (+0.25% of the error)  scenes > 0: 100%  p = 1.1e-12
+    context ends just before the walls move, region zone:
+      walls falling  dS  +1.460 ± 0.050 x1e-3  (+0.23% of the error)  scenes > 0: 100%  p = 3.7e-16
+      walls down     dS  +1.031 ± 0.063 x1e-3  (+0.16% of the error)  scenes > 0: 100%  p = 1.1e-12
+    context ends just before the walls move, region all:
+      walls falling  dS  +1.877 ± 0.060 x1e-3  (+0.31% of the error)  scenes > 0: 100%  p = 3.7e-16
+      walls down     dS  +1.581 ± 0.063 x1e-3  (+0.26% of the error)  scenes > 0: 100%  p = 1.1e-12
+  [clean targets] difference between the two clips' targets: hidden, pixel-identical tubelets 99.36; walls down 163.38 (ratio 0.61)
+    context ends 3 tubelets before the walls move, region zone:
+      pre-reveal     dS  -0.019 ± 0.055 x1e-3  (-0.00% of the error)  scenes > 0:  45%  p = 6.3e-01
+      walls falling  dS  -0.003 ± 0.051 x1e-3  (-0.00% of the error)  scenes > 0:  48%  p = 8.0e-01
+      walls down     dS  -0.057 ± 0.068 x1e-3  (-0.01% of the error)  scenes > 0:  45%  p = 4.1e-01
+    context ends 3 tubelets before the walls move, region all:
+      pre-reveal     dS  -0.013 ± 0.061 x1e-3  (-0.00% of the error)  scenes > 0:  49%  p = 7.5e-01
+      walls falling  dS  -0.011 ± 0.056 x1e-3  (-0.00% of the error)  scenes > 0:  49%  p = 7.8e-01
+      walls down     dS  -0.099 ± 0.064 x1e-3  (-0.02% of the error)  scenes > 0:  40%  p = 1.3e-01
+    context ends just before the walls move, region zone:
+      walls falling  dS  -0.009 ± 0.049 x1e-3  (-0.00% of the error)  scenes > 0:  44%  p = 6.8e-01
+      walls down     dS  -0.039 ± 0.058 x1e-3  (-0.01% of the error)  scenes > 0:  49%  p = 4.4e-01
+    context ends just before the walls move, region all:
+      walls falling  dS  -0.015 ± 0.054 x1e-3  (-0.00% of the error)  scenes > 0:  49%  p = 7.0e-01
+      walls down     dS  -0.094 ± 0.060 x1e-3  (-0.01% of the error)  scenes > 0:  42%  p = 1.2e-01
+  [causal targets] difference between the two clips' targets: hidden, pixel-identical tubelets 0.00; walls down 144.16 (ratio 0.00)
+    context ends 3 tubelets before the walls move, region zone:
+      pre-reveal     dS  +0.000 ± 0.000 x1e-3  (+0.00% of the error)  scenes > 0:   0%  p = nan
+      walls falling  dS  -0.009 ± 0.013 x1e-3  (-0.00% of the error)  scenes > 0:  41%  p = 3.0e-01
+      walls down     dS  -0.070 ± 0.071 x1e-3  (-0.01% of the error)  scenes > 0:  46%  p = 3.6e-01
+    context ends 3 tubelets before the walls move, region all:
+      pre-reveal     dS  +0.000 ± 0.000 x1e-3  (+0.00% of the error)  scenes > 0:   0%  p = nan
+      walls falling  dS  -0.006 ± 0.015 x1e-3  (-0.00% of the error)  scenes > 0:  49%  p = 5.9e-01
+      walls down     dS  -0.111 ± 0.067 x1e-3  (-0.02% of the error)  scenes > 0:  40%  p = 1.0e-01
+    context ends just before the walls move, region zone:
+      walls falling  dS  -0.009 ± 0.012 x1e-3  (-0.00% of the error)  scenes > 0:  44%  p = 2.5e-01
+      walls down     dS  -0.052 ± 0.063 x1e-3  (-0.01% of the error)  scenes > 0:  49%  p = 3.4e-01
+    context ends just before the walls move, region all:
+      walls falling  dS  -0.007 ± 0.014 x1e-3  (-0.00% of the error)  scenes > 0:  51%  p = 5.5e-01
+      walls down     dS  -0.105 ± 0.063 x1e-3  (-0.02% of the error)  scenes > 0:  40%  p = 7.7e-02
+=== vjepa2_1_vit_large_384: 88 scenes (X vs Y) ===
+  [full targets] difference between the two clips' targets: hidden, pixel-identical tubelets 33.29; walls down 40.86 (ratio 0.81)
+    context ends 3 tubelets before the walls move, region zone:
+      pre-reveal     dS  +0.194 ± 0.013 x1e-3  (+0.06% of the error)  scenes > 0:  98%  p = 4.3e-16
+      walls falling  dS  +0.072 ± 0.004 x1e-3  (+0.02% of the error)  scenes > 0: 100%  p = 3.7e-16
+      walls down     dS  +0.067 ± 0.008 x1e-3  (+0.02% of the error)  scenes > 0:  90%  p = 1.9e-10
+    context ends 3 tubelets before the walls move, region all:
+      pre-reveal     dS  +0.131 ± 0.008 x1e-3  (+0.04% of the error)  scenes > 0: 100%  p = 3.7e-16
+      walls falling  dS  +0.067 ± 0.004 x1e-3  (+0.02% of the error)  scenes > 0: 100%  p = 3.7e-16
+      walls down     dS  +0.068 ± 0.004 x1e-3  (+0.02% of the error)  scenes > 0: 100%  p = 1.1e-12
+    context ends just before the walls move, region zone:
+      walls falling  dS  +0.061 ± 0.004 x1e-3  (+0.01% of the error)  scenes > 0: 100%  p = 3.7e-16
+      walls down     dS  +0.060 ± 0.009 x1e-3  (+0.01% of the error)  scenes > 0:  78%  p = 1.5e-08
+    context ends just before the walls move, region all:
+      walls falling  dS  +0.062 ± 0.004 x1e-3  (+0.02% of the error)  scenes > 0: 100%  p = 3.7e-16
+      walls down     dS  +0.066 ± 0.004 x1e-3  (+0.02% of the error)  scenes > 0: 100%  p = 1.1e-12
+  [clean targets] difference between the two clips' targets: hidden, pixel-identical tubelets 14.00; walls down 29.42 (ratio 0.48)
+    context ends 3 tubelets before the walls move, region zone:
+      pre-reveal     dS  +0.002 ± 0.004 x1e-3  (+0.00% of the error)  scenes > 0:  50%  p = 9.2e-01
+      walls falling  dS  +0.001 ± 0.003 x1e-3  (+0.00% of the error)  scenes > 0:  44%  p = 9.3e-01
+      walls down     dS  -0.013 ± 0.007 x1e-3  (-0.00% of the error)  scenes > 0:  42%  p = 7.6e-02
+    context ends 3 tubelets before the walls move, region all:
+      pre-reveal     dS  +0.004 ± 0.004 x1e-3  (+0.00% of the error)  scenes > 0:  53%  p = 4.4e-01
+      walls falling  dS  +0.002 ± 0.002 x1e-3  (+0.00% of the error)  scenes > 0:  53%  p = 7.1e-01
+      walls down     dS  -0.002 ± 0.003 x1e-3  (-0.00% of the error)  scenes > 0:  48%  p = 4.5e-01
+    context ends just before the walls move, region zone:
+      walls falling  dS  +0.004 ± 0.003 x1e-3  (+0.00% of the error)  scenes > 0:  51%  p = 4.6e-01
+      walls down     dS  -0.009 ± 0.008 x1e-3  (-0.00% of the error)  scenes > 0:  43%  p = 2.5e-01
+    context ends just before the walls move, region all:
+      walls falling  dS  +0.002 ± 0.002 x1e-3  (+0.00% of the error)  scenes > 0:  52%  p = 5.7e-01
+      walls down     dS  -0.001 ± 0.003 x1e-3  (-0.00% of the error)  scenes > 0:  46%  p = 6.1e-01
+  [causal targets] difference between the two clips' targets: hidden, pixel-identical tubelets 0.00; walls down 29.90 (ratio 0.00)
+    context ends 3 tubelets before the walls move, region zone:
+      pre-reveal     dS  +0.000 ± 0.000 x1e-3  (+0.00% of the error)  scenes > 0:   0%  p = nan
+      walls falling  dS  +0.000 ± 0.002 x1e-3  (+0.00% of the error)  scenes > 0:  48%  p = 8.5e-01
+      walls down     dS  -0.013 ± 0.007 x1e-3  (-0.00% of the error)  scenes > 0:  46%  p = 7.6e-02
+    context ends 3 tubelets before the walls move, region all:
+      pre-reveal     dS  +0.000 ± 0.000 x1e-3  (+0.00% of the error)  scenes > 0:   0%  p = nan
+      walls falling  dS  +0.001 ± 0.001 x1e-3  (+0.00% of the error)  scenes > 0:  49%  p = 5.8e-01
+      walls down     dS  -0.003 ± 0.003 x1e-3  (-0.00% of the error)  scenes > 0:  48%  p = 4.0e-01
+    context ends just before the walls move, region zone:
+      walls falling  dS  +0.002 ± 0.002 x1e-3  (+0.00% of the error)  scenes > 0:  50%  p = 5.6e-01
+      walls down     dS  -0.009 ± 0.008 x1e-3  (-0.00% of the error)  scenes > 0:  45%  p = 2.0e-01
+    context ends just before the walls move, region all:
+      walls falling  dS  +0.001 ± 0.001 x1e-3  (+0.00% of the error)  scenes > 0:  49%  p = 5.6e-01
+      walls down     dS  -0.002 ± 0.003 x1e-3  (-0.00% of the error)  scenes > 0:  48%  p = 4.8e-01
+-> out/cross_reveal_v1/reveal_vjepa.json
