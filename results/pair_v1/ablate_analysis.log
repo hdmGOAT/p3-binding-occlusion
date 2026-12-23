@@ -1,0 +1,43 @@
+=== vjepa2_vit_large: 60 scenes; forecast read with a probe trained on intact forecasts (held-out scenes) ===
+  forecast read at   A: intact 91.7%
+    pm_hid_walls       acc  91.7%   binding margin kept   80.7%
+    pm_hid_wallA       acc  91.7%   binding margin kept   85.7%
+    pm_hid_nonwall     acc  90.0%   binding margin kept   70.3%
+    pm_hid             acc  90.0%   binding margin kept   50.5%
+    pm_hist            acc  85.0%   binding margin kept   51.6%
+    pm_keep_hid_walls  acc  80.0%   binding margin kept   20.7%
+    pm_rand            acc  92.3%   binding margin kept   94.3%  (10 draws: kept 90-98%; draws at or below walls: 0%)
+    fm_hid_walls       acc  90.0%   binding margin kept  102.2%
+    fm_rand            acc  91.8%   binding margin kept   99.5%  (10 draws: kept 95-104%; draws at or below walls: 80%)
+  forecast read at all: intact 91.7%
+    pm_hid_walls       acc  90.0%   binding margin kept   95.3%
+    pm_hid_wallA       acc  91.7%   binding margin kept   97.1%
+    pm_hid_nonwall     acc  95.0%   binding margin kept   51.6%
+    pm_hid             acc  91.7%   binding margin kept   46.8%
+    pm_hist            acc  90.0%   binding margin kept   55.0%
+    pm_keep_hid_walls  acc  78.3%   binding margin kept    5.0%
+    pm_rand            acc  91.2%   binding margin kept   95.0%  (10 draws: kept 93-96%; draws at or below walls: 40%)
+    fm_hid_walls       acc  90.0%   binding margin kept  100.6%
+    fm_rand            acc  90.8%   binding margin kept  100.9%  (10 draws: kept 99-102%; draws at or below walls: 40%)
+=== vjepa2_1_vit_large_384: 60 scenes; forecast read with a probe trained on intact forecasts (held-out scenes) ===
+  forecast read at   A: intact 90.0%
+    pm_hid_walls       acc  90.0%   binding margin kept   76.9%
+    pm_hid_wallA       acc  90.0%   binding margin kept   79.4%
+    pm_hid_nonwall     acc  91.7%   binding margin kept   85.6%
+    pm_hid             acc  91.7%   binding margin kept   62.7%
+    pm_hist            acc  81.7%   binding margin kept   37.5%
+    pm_keep_hid_walls  acc  85.0%   binding margin kept   23.3%
+    pm_rand            acc  90.8%   binding margin kept   95.8%  (10 draws: kept 95-97%; draws at or below walls: 0%)
+    fm_hid_walls       acc  90.0%   binding margin kept   96.6%
+    fm_rand            acc  91.0%   binding margin kept  100.0%  (10 draws: kept 99-101%; draws at or below walls: 0%)
+  forecast read at all: intact 95.0%
+    pm_hid_walls       acc  95.0%   binding margin kept   96.3%
+    pm_hid_wallA       acc  95.0%   binding margin kept   97.9%
+    pm_hid_nonwall     acc  95.0%   binding margin kept   64.8%
+    pm_hid             acc  95.0%   binding margin kept   61.1%
+    pm_hist            acc  98.3%   binding margin kept   39.1%
+    pm_keep_hid_walls  acc  86.7%   binding margin kept    3.8%
+    pm_rand            acc  95.0%   binding margin kept   95.7%  (10 draws: kept 95-96%; draws at or below walls: 100%)
+    fm_hid_walls       acc  96.7%   binding margin kept  100.4%
+    fm_rand            acc  95.0%   binding margin kept  100.0%  (10 draws: kept 100-100%; draws at or below walls: 90%)
+-> out/pair_v1/ablate_vjepa.json

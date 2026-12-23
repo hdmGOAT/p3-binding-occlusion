@@ -54,7 +54,7 @@ def panel_a(ax):
     ax.set_ylim(15, 106)
     ax.set_xlabel("frames after both balls are hidden")
     ax.set_ylabel("within-scene 2AFC accuracy (%)")
-    ax.set_title("A  Main set: colour bound to occluding wall", loc="left", fontsize=8.5, color=INK)
+    ax.set_title("A  Static set: colour bound to occluding wall", loc="left", fontsize=8.5, color=INK)
     ax.legend(fontsize=6.5, loc="lower left", ncol=2, handlelength=2.2, borderaxespad=0.2)
 
 
@@ -74,9 +74,9 @@ def panel_b(ax):
     ax.set_xticks(range(len(models)), [m[0] for m in models], fontsize=7)
     ax.set_ylim(0, 105)
     ax.set_ylabel("2AFC accuracy (%), 120 scenes")
-    ax.set_title("B  Cross set: ball changes wall while hidden", loc="left", fontsize=8.5, color=INK)
+    ax.set_title("B  Tracking set: ball crosses to the other wall", loc="left", fontsize=8.5, color=INK)
     h = [plt.Line2D([], [], marker="o", ls="", color=BLUE, ms=4, label="probe trained on crossing clips"),
-         plt.Line2D([], [], marker="o", ls="", color=GREY, ms=4, label="main-set probe, transferred"),
+         plt.Line2D([], [], marker="o", ls="", color=GREY, ms=4, label="static-set probe, transferred"),
          plt.Line2D([], [], marker="o", ls="", color=INK2, ms=4, label="linear"),
          plt.Line2D([], [], marker="o", ls="", color=INK2, mfc="white", ms=4, label="one hidden layer")]
     ax.legend(handles=h, fontsize=6.5, loc="lower left", ncol=2)
@@ -102,9 +102,9 @@ def panel_c(ax):
 def panel_d(ax):
     v = json.loads((RES / "pair_v1/vlm_probe_smolvlm2.json").read_text())
     L = [6, 12, 18, 24]
-    for key, lab, col, mk in (("pair_cv_answer", "main set, probe trained on main set", BLUE, "o"),
+    for key, lab, col, mk in (("pair_cv_answer", "static set, probe trained on static set", BLUE, "o"),
                               ("cross_cv_answer", "cross set, probe trained on crossing clips", ORANGE, "s"),
-                              ("transfer_answer", "cross set, main-set probe transferred", AQUA, "^")):
+                              ("transfer_answer", "tracking set, static-set probe transferred", AQUA, "^")):
         ax.plot(L, [100 * a for a in v[key]], color=col, marker=mk, ms=3.5, lw=1.4, label=lab)
     ax.axhline(48.8, color=INK2, lw=1.0, ls="--")
     ax.text(24, 53, "spoken answer on\ncross set: 49%", fontsize=6.5, color=INK2, ha="right")

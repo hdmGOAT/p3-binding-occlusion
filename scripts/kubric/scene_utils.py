@@ -15,3 +15,19 @@ def camera_only(asset, renderer):
     else:  # Blender 2.9x
         v = o.cycles_visibility
         v.shadow = v.glossy = v.diffuse = v.transmission = v.scatter = False
+
+
+def add_walls(scene, p, n, wall_z, wall_half_h, reveal=0):
+    """The two identical walls A and B; with reveal > 0 both tip over toward the camera from frame `reveal`."""
+    import geometry
+    for name, cx in (("wallA", p["cA"]), ("wallB", p["cB"])):
+        w = kb.Cube(name=name, scale=(p["occ_width"] / 2, geometry.OCC_HALF_DEPTH, wall_half_h),
+                    position=(cx, 0, wall_z), static=reveal <= 0,
+                    material=matte(kb.Color.from_hsv(p["occ_hue"], 0.5, 0.5)))
+        scene += w
+        if reveal > 0:
+            for f, (pos, quat) in enumerate(geometry.wall_fall_pose(cx, reveal, n, wall_z, wall_half_h), start=1):
+                w.position, w.quaternion = pos, quat
+                w.keyframe_insert("position", f)
+                w.keyframe_insert("quaternion", f)
+

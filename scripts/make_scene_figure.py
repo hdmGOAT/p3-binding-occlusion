@@ -1,4 +1,4 @@
-"""Figure: sample frames from one last-seen scene and one tracking scene (needs rendered scenes in out/).
+"""Figure: sample frames from one static scene and one tracking scene (needs rendered scenes in out/).
 
     python scripts/make_scene_figure.py [--pair 0000_D16] [--cross 0000_D10]   # -> paper/fig_scenes.pdf
 """
@@ -87,9 +87,9 @@ def main():
     strip(fig, g1, dp, ("P", "Q"), fp, lp, "", tp)
     strip(fig, g2, dc, ("X", "Y"), fc, lc, "", tc)
     b = mp["params"]["colours"]
-    fig.text(0.05, 0.975, f"A  Last-seen set: P puts {b['P']['L']} behind the left wall, Q swaps the colours",
+    fig.text(0.05, 0.975, f"A  Static set: P puts {b['P']['L']} behind the left wall, Q swaps the colours",
              fontsize=8.5, color=INK)
-    fig.text(0.05, 0.47, f"B  Tracking set: same entry sides; in Y each ball crosses to the far wall while hidden",
+    fig.text(0.05, 0.47, f"B  Tracking set: same entry sides; in Y each ball crosses in view to the far wall",
              fontsize=8.5, color=INK)
     out = REPO / "paper" / "fig_scenes.pdf"
     fig.savefig(out)

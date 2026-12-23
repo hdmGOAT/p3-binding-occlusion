@@ -4,7 +4,7 @@ Train the "colour behind wall A" probe on the pairing set (pair_v1: entry side =
 to the cross set (cross_v1: X = each ball rests behind the near wall, Y = each crosses to the far wall; in both,
 c1 entered on the left). For each cross scene:
   2AFC      s(X) > s(Y), s = logit(c1) - logit(c2): the code moves toward "c2 behind A" in Y (tracking)
-  Y answer  which of c1/c2 the probe puts behind A in Y: c2 = tracked, c1 = entry side (the ball's last seen side)
+  Y answer  which of c1/c2 the probe puts behind A in Y: c2 = tracked, c1 = entry side (the wall it first went behind; in Y it was last seen entering the far wall)
 An entry-side code gives 2AFC ~50% and Y answers ~all c1; a tracking code gives 2AFC > 50% and Y answers c2.
 
     python scripts/probe/pair_transfer.py vjepa2_vit_large vjepa2_1_vit_large_384 videomae

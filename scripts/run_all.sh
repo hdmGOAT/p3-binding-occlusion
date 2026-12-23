@@ -20,6 +20,9 @@ for set in pair_v1 cross_v1; do
   $PY scripts/probe/pair_extract_other.py out/$set --model dinov2 $vars
 done
 $PY scripts/probe/pair_rollout.py out/pair_v1
+$PY scripts/probe/pair_ablate.py out/pair_v1 --model vjepa2_vit_large --res 256
+$PY scripts/probe/pair_ablate.py out/pair_v1 --model vjepa2_1_vit_large_384 --res 384
+$PY scripts/probe/pair_ablate.py out/pair_v1 --analyze vjepa2_vit_large vjepa2_1_vit_large_384
 (cd "$CUT3R_ROOT" && .venv/bin/python "$OLDPWD/scripts/probe/pair_cut3r.py")   # CUT3R's own environment
 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $PY scripts/probe/pair_vlm.py out/pair_v1 --frames 16
 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $PY scripts/probe/pair_vlm.py out/cross_v1 --vars X,Y --frames 16

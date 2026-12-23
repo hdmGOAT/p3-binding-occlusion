@@ -94,7 +94,7 @@ def sample_params(args, rng, tries=50000):
 def render(args, p, xs, variant, out):
     import kubric as kb
     from kubric.renderer.blender import Blender
-    from scene_utils import camera_only, matte
+    from scene_utils import add_walls, camera_only, matte
     out.mkdir(parents=True, exist_ok=True)
     n = args.n_frames
     scene = kb.Scene(resolution=(args.res, args.res), frame_start=1, frame_end=n, frame_rate=24)
@@ -103,9 +103,7 @@ def render(args, p, xs, variant, out):
                      material=matte(kb.Color(0.55, 0.55, 0.52)))
     scene += kb.Cube(name="backwall", scale=(8, 0.05, 4), position=(0, 4, 4), static=True,
                      material=matte(kb.Color(0.70, 0.72, 0.75)))
-    for name, cx in (("wallA", p["cA"]), ("wallB", p["cB"])):
-        scene += kb.Cube(name=name, scale=(p["occ_width"] / 2, geometry.OCC_HALF_DEPTH, WALL_HALF_H),
-                         position=(cx, 0, WALL_Z), static=True, material=matte(kb.Color.from_hsv(p["occ_hue"], 0.5, 0.5)))
+    add_walls(scene, p, n, WALL_Z, WALL_HALF_H, p.get("reveal", 0))
     scene += kb.DirectionalLight(name="sun", position=(-2, -3, 6), look_at=(0, 0, 0), intensity=2.0)
     scene.ambient_illumination = kb.Color(0.35, 0.35, 0.35)
     scene.camera = kb.PerspectiveCamera(name="camera", position=CAM, look_at=geometry.LOOK_AT,
@@ -143,10 +141,18 @@ def main():
     ap.add_argument("--min_visible", type=int, default=6)
     ap.add_argument("--res", type=int, default=256)
     ap.add_argument("--spp", type=int, default=32)
+    ap.add_argument("--reveal_hold", type=int, default=0,
+                    help="> 0: both walls fall this many frames after both balls are hidden (reveal test)")
+    ap.add_argument("--reveal_after", type=int, default=24, help="frames rendered from the first moving wall frame")
     ap.add_argument("--dry", action="store_true")
     args = ap.parse_args()
     args.min_tail = args.duration
     p, xs = sample_params(args, np.random.default_rng(args.seed))
+    if args.reveal_hold > 0:  # same scene as without the reveal (parameters sampled for the base clip length)
+        from geometry import extend_at_rest
+        p["reveal"] = p["tail"] + args.reveal_hold  # 1-based first frame the walls move
+        args.n_frames = p["reveal"] - 1 + args.reveal_after
+        xs = {k: extend_at_rest(v, args.n_frames) for k, v in xs.items()}
     if args.dry:
         print(json.dumps(p, indent=1))
         return
@@ -156,7 +162,9 @@ def main():
         balls = render(args, p, xs, v, root / v)
         for b in balls:
             px = b["visible_px"]
-            ok &= max(px[p["tail"] - 1:]) == 0 and max(px[: args.min_visible]) > 0
+            ok &= max(px[p["tail"] - 1: p.get("reveal", len(px) + 1) - 1]) == 0 and max(px[: args.min_visible]) > 0
+            if p.get("reveal"):  # fully revealed once the walls lie flat
+                ok &= min(px[p["reveal"] + 16:]) > 0
         meta = dict(variant=v, seed=args.seed, n_frames=args.n_frames, res=args.res, params=p, balls=balls, n_present=2)
         (root / v / "meta.json").write_text(json.dumps(meta, indent=1))
         print(f"{v}: rendered", flush=True)

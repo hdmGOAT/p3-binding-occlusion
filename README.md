@@ -14,13 +14,14 @@ P3 asks whether world models represent scenes as bound, reusable objects. For a 
 
 ## Answers
 
-**In brief:** current video, 3D and multimodal models bind an object to the place they last saw it, not to where it is. The information needed to update the binding is represented, but it does not enter the binding.
+**In brief:** current video, 3D and multimodal models bind an object's identity to its location, and their predictions depend on that binding. But the binding is not updated when the object moves, even when the move is seen. The information needed to update it is represented; it just doesn't enter the binding.
 
 - **Q1: Yes.** Video encoders keep which colour went behind which wall for 36 hidden frames. A recurrent 3D model holds the binding only briefly.
-- **Q2: Yes, where we can test it (V-JEPA).**
+- **Q2: Yes, where we can test it (V-JEPA).** The binding is spread across the predictor's context:
+  - Removing it from the hidden phase, or from the visible history, halves the binding in the forecast; keeping it only in the wall tokens leaves 4–5%.
   - Transplanting the walls' tokens moves the forecast 5× more than random tokens.
   - The binding survives a 24-frame latent rollout.
-- **Q3: No.** The binding stays with the place each colour was last seen.
+- **Q3: No.** When a ball crosses to the other wall in full view, the binding code does not follow it, not even to where it was last seen.
   - The crossing itself is still represented: it can be decoded from all three video encoders, and from SmolVLM2 at 98%.
   - SmolVLM2's spoken answer is still at chance.
 
@@ -28,20 +29,20 @@ P3 asks whether world models represent scenes as bound, reusable objects. For a 
 
 We test three model families from Direction 5: video encoders (V-JEPA 2, V-JEPA 2.1, VideoMAE), a recurrent 3D model (CUT3R) and a video-language model (SmolVLM2), with single-frame DINOv2 and random weights as controls. We render matched pairs of clips that are **pixel-identical once the objects are hidden** and differ only in which colour went behind which wall. Any difference between the two clips' hidden-frame representations therefore comes from memory of the binding. The benchmark has two conditions:
 
-- **Last-seen set (60 scenes).** Two balls roll behind two identical walls and stop there. In the matched clip the colours are swapped.
-- **Tracking set (120 scenes).** Each colour enters from a fixed side. The two clips differ only in whether each ball stops behind its near wall or crosses, unseen, to the far one. A memory of where each colour entered scores at chance.
+- **Static set (60 scenes).** Two balls roll behind two identical walls and stop there. In the matched clip the colours are swapped.
+- **Tracking set (120 scenes).** Each colour enters from a fixed side. The two clips differ only in whether each ball stops behind its near wall or crosses the gap, in view, to the far one. A memory of where each colour entered scores at chance; a code that follows the ball, or records where it was last seen, does not.
 
 ![Sample stimuli](paper/fig_scenes.png)
 
-*Top: a last-seen scene; P and Q swap the colours. Bottom: a tracking scene; in Y each ball crosses to the far wall while hidden. Frames outlined in blue are pixel-identical between the two clips.*
+*Top: a static scene; P and Q swap the colours. Bottom: a tracking scene; in Y each ball crosses in view to the far wall. Frames outlined in blue are pixel-identical between the two clips.*
 
 ## Main results
 
 | | V-JEPA 2 | V-JEPA 2.1 | VideoMAE | DINOv2 (frame) | Random weights | CUT3R | SmolVLM2 |
 |---|---|---|---|---|---|---|---|
-| Last-seen, 36 frames after hiding | 75 | 95 | 88 | 50 | 52 | 53 | — |
-| Last-seen, unseen colour pair | 83 | 95 | 70 | 50 | 50 | — | — |
-| Tracking, main-set probe transferred | 56 / 56 | 51 / 47 | 58 / 52 | 50 | 53 / 50 | 49 / 41 | 22 / 21 |
+| Static, 36 frames after hiding | 75 | 95 | 88 | 50 | 52 | 53 | — |
+| Static, unseen colour pair | 83 | 95 | 70 | 50 | 50 | — | — |
+| Tracking, static-set probe transferred | 56 / 56 | 51 / 47 | 58 / 52 | 50 | 53 / 50 | 49 / 41 | 22 / 21 |
 | Tracking, probe trained on crossing clips | **68 / 77** | 58 / **75** | **66 / 75** | 50 | 52 / 57 | 58 / 52 | **90 / 98** |
 
 The scores are within-scene two-alternative forced-choice accuracy (%), where chance is 50%. Tracking cells give the linear / one-hidden-layer probe. **Bold** marks results above a permutation null at p ≤ 0.04. SmolVLM2 is read at layer 24, at the answer position.
@@ -96,7 +97,7 @@ bash scripts/run_all.sh
 - **Past-only reads.** Features at a hidden frame use only frames up to that frame.
 - **Pre-specified read-out.** The final block and the final layer were fixed before the tracking-set analysis. SmolVLM2 layer 18 is reported as exploratory.
 - **Two probes on the tracking set:**
-  - a probe trained on the last-seen set and transferred unchanged, which asks whether the binding code follows the object;
+  - a probe trained on the static set and transferred unchanged, which asks whether the binding code follows the object;
   - a probe trained on crossing clips, which asks whether the crossing is decodable at all.
 - **Permutation null.** It exchanges the two clips of random scenes and reruns the cross-validation (`pair_robust.py`).
 

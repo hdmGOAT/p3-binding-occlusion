@@ -88,3 +88,38 @@ def object_pixels(p, n_frames, res):
     centre = project(pts, res)
     edge = project(pts + np.array([p["radius"], 0, 0]), res)
     return centre, np.linalg.norm(edge - centre, axis=-1)
+
+
+def fall_angles(n, wall_half_h, fps=24, push=1.6, substeps=10):
+    """Tilt (rad) per frame after a wall starts to fall: a rigid plank tipping about its front-bottom edge under
+    gravity (theta'' = 3 g / (2 L) sin theta, from upright with a small push), clamped flat at pi / 2 (~15 frames)."""
+    g, L, dt = 9.81, 2 * wall_half_h, 1 / fps
+    th, w, out = 0.0, push, []
+    for _ in range(n):
+        out.append(min(th, np.pi / 2))
+        for _ in range(substeps):
+            w += 1.5 * g / L * np.sin(th) * dt / substeps
+            th += w * dt / substeps
+    return out
+
+
+def wall_fall_pose(cx, reveal, n, wall_z, wall_half_h, half_depth=OCC_HALF_DEPTH):
+    """Per frame (1-based): centre (x, y, z) and quaternion (w, x, y, z) of a wall at x = cx that stands still until
+    frame `reveal` (its first moving frame) and then tips over toward the camera and lies flat (reveal <= 0: never)."""
+    ths = fall_angles(n, wall_half_h)
+    out = []
+    for f in range(1, n + 1):
+        k = f - reveal
+        if reveal <= 0 or k < 0:
+            out.append(((float(cx), 0.0, wall_z), (1.0, 0.0, 0.0, 0.0)))
+            continue
+        a = float(ths[k])  # centre = pivot (cx, -hd, 0) + rotation about x of (0, hd, H)
+        y = -half_depth + half_depth * np.cos(a) - wall_half_h * np.sin(a)
+        z = half_depth * np.sin(a) + wall_half_h * np.cos(a)
+        out.append(((float(cx), float(y), float(z)), (float(np.cos(a / 2)), float(np.sin(a / 2)), 0.0, 0.0)))
+    return out
+
+
+def extend_at_rest(x, n):
+    """Pad a trajectory to n frames with its last position (the balls are at rest by then)."""
+    return np.concatenate([x, np.full(n - len(x), x[-1])]) if n > len(x) else x

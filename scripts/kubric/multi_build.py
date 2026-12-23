@@ -3,6 +3,8 @@ image; resumable.
 
   python scripts/kubric/multi_build.py --root out/pair_v1 --script pair_scene.py --durations 16 --per_duration 60 --workers 4 --spp 16
   python scripts/kubric/multi_build.py --root out/cross_v1 --script pair_cross_scene.py --durations 10 --per_duration 120 --workers 4 --spp 16
+  python scripts/kubric/multi_build.py --root out/pair_reveal_v1 --seeds_from out/pair_v1 --durations 16 --per_duration 60 --extra "--reveal_hold 12"
+  python scripts/kubric/multi_build.py --root out/cross_reveal_v1 --seeds_from out/cross_v1 --script pair_cross_scene.py --durations 10 --per_duration 120 --extra "--reveal_hold 12"
   python scripts/kubric/multi_build.py --root out/pair_v1 --check-only     # re-run the leak check on DONE scenes
 
 scenes/<id>_D<d>/<variant>/rgba_*.png, meta.json, seg.npy; DONE / REJECTED / LEAK markers as in dataset.py.
@@ -55,14 +57,17 @@ def render_one(root, a, job):
     d = root / "scenes" / f"{job['id']:04d}_D{job['duration']}"
     if any((d / m).exists() for m in ("DONE", "REJECTED", "LEAK")):
         return d.name, "skip"
-    for attempt in range(ATTEMPTS):
+    src = pathlib.Path(a.seeds_from) / "scenes" / d.name / "DONE" if a.seeds_from else None
+    if src is not None and not src.exists():
+        return d.name, "skip (no source scene)"
+    for attempt in range(1 if src else ATTEMPTS):
         shutil.rmtree(d, ignore_errors=True)
         d.mkdir(parents=True)
-        seed = job["seed"] + 100000 * attempt
+        seed = json.loads(src.read_text())["seed"] if src else job["seed"] + 100000 * attempt
         cmd = ["docker", "run", "--rm", "--name", f"kubric-{a.script.split('_')[0]}-{job['id']}", "-u", f"{os.getuid()}:{os.getgid()}",
                "-e", "HOME=/tmp", "-v", f"{REPO}:/kubric:ro", "-v", f"{root.resolve()}:/data", "-w", "/kubric",
                IMAGE, "python3", f"scripts/kubric/{a.script}", "--out", f"/data/scenes/{d.name}",
-               "--seed", str(seed), f"--{a.vary}", str(job["duration"]), "--gap", str(a.gap), "--spp", str(a.spp)]
+               "--seed", str(seed), f"--{a.vary}", str(job["duration"]), "--gap", str(a.gap), "--spp", str(a.spp)] + a.extra.split()
         t0 = time.time()
         with open(root / "logs" / f"{d.name}.log", "w") as lf:
             rc = subprocess.run(cmd, stdout=lf, stderr=subprocess.STDOUT).returncode
@@ -88,6 +93,9 @@ def main():
     ap.add_argument("--check-only", action="store_true")
     ap.add_argument("--script", default="pair_scene.py", help="scene renderer (pair_scene.py | pair_cross_scene.py)")
     ap.add_argument("--vary", default="duration", help="scene flag that --durations sets")
+    ap.add_argument("--seeds_from", default=None, help="reuse the accepted seed of each same-named scene in this root "
+                    "(e.g. reveal renders of an existing set); one attempt, no reseeding")
+    ap.add_argument("--extra", default="", help="extra arguments passed to the scene script, e.g. '--reveal_hold 12'")
     ap.add_argument("--tol", type=int, default=0, help="leak-check tolerance per pixel (0-255); recorded in DONE")
     a = ap.parse_args()
     root = pathlib.Path(a.root)
