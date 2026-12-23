@@ -4,9 +4,13 @@ Code, results and paper for a contribution to Direction 5, problem **P3** ("Mode
 
 **Paper:** [`paper/p3_binding.pdf`](paper/p3_binding.pdf)
 
-## Question
+## Questions
 
-Do world models bind an object's identity to its location, and does that binding follow the object when it moves out of sight?
+P3 asks whether world models represent scenes as bound, reusable objects. For a model that must act on objects it cannot see, that comes down to three questions:
+
+- **Q1.** Does the model bind each object's identity to its location?
+- **Q2.** Do its predictions use that binding?
+- **Q3.** Does the binding follow an object that moves while out of sight?
 
 We test three model families from Direction 5: video encoders (V-JEPA 2, V-JEPA 2.1, VideoMAE), a recurrent 3D model (CUT3R) and a video-language model (SmolVLM2), with single-frame DINOv2 and random weights as controls. We render matched pairs of clips that are **pixel-identical once the objects are hidden** and differ only in which colour went behind which wall. Any difference between the two clips' hidden-frame representations therefore comes from memory of the binding. The benchmark has two conditions:
 
@@ -30,12 +34,13 @@ The scores are within-scene two-alternative forced-choice accuracy (%), where ch
 
 **In brief:** current video, 3D and multimodal models bind an object to the place they last saw it, not to where it is. The information needed to update the binding is represented, but it does not enter the binding.
 
-1. **Binding at an instant is present and used.**
-   - The video encoders keep which colour went behind which wall for 36 hidden frames.
-   - Transplanting the walls' tokens moves the V-JEPA forecast 5× more than random tokens.
-   - The binding survives a 24-frame latent rollout.
-2. **The binding does not follow a hidden object.** When a ball crosses while hidden, the transferred probe stays at chance in every video encoder.
-3. **The crossing is represented but not used.** Probes trained on crossing clips recover it in all three video encoders, and most strongly in SmolVLM2 (98%), whose spoken answer is still at chance.
+- **Q1: Yes.** Video encoders keep which colour went behind which wall for 36 hidden frames. A recurrent 3D model holds the binding only briefly.
+- **Q2: Yes, where we can test it (V-JEPA).**
+  - Transplanting the walls' tokens moves the forecast 5× more than random tokens.
+  - The binding survives a 24-frame latent rollout.
+- **Q3: No.** The binding stays with the place each colour was last seen.
+  - The crossing itself is still represented: it can be decoded from all three video encoders, and from SmolVLM2 at 98%.
+  - SmolVLM2's spoken answer is still at chance.
 
 ## Repository layout
 
