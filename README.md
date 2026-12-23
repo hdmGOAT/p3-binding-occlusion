@@ -1,4 +1,4 @@
-# Probing binding through occlusion in video, 3D and multimodal world models
+# Probing binding through occlusion in the components of video, 3D and multimodal world models
 
 Code, results and paper for a contribution to Direction 5, problem **P3** ("Models may not bind entities compositionally") of the Elemental Research working paper *Open Problems in World Models and Interpretability*.
 
@@ -25,9 +25,23 @@ P3 asks whether world models represent scenes as bound, reusable objects. For a 
   - When the walls fall, V-JEPA 2.1's forecast does not expect the balls where they went (45–50% of 88 scenes). The same test does detect its expectation when the balls stay put.
   - The crossing itself is represented: probes trained on crossing clips decode it from all three video encoders (up to 75–77%) and from SmolVLM2 (98%). SmolVLM2's spoken answer is still at chance.
 
+## Scope within world models
+
+The working paper defines a world model as an action-conditioned simulator. It analyses that simulator through a shared operator: an encoder (C1), a latent state and memory (C2), a transition operator (C3) and further parts. We test models that instantiate these parts:
+
+| Model | Type | Operator part |
+|---|---|---|
+| V-JEPA 2-L, V-JEPA 2.1-L | latent video predictor (the working paper cites V-JEPA 2 as a predictive world model for robot planning) | encoder (C1), transition (C3), rollout (C5) |
+| VideoMAE-L | masked video encoder | encoder (C1) |
+| CUT3R | recurrent 3D reconstruction | state and memory (C2) |
+| SmolVLM2-2.2B | video-language model (a sequence model that may hold an implicit world model) | state (C2), consumer (C6) |
+| DINOv2-L, random weights | controls | — |
+
+None of these models is action-conditioned, so the results concern the encoder, the memory and the action-free transition, not the action interface (C4). The next test is an action-conditioned model such as V-JEPA 2-AC, in scenes where the agent's own actions move an object out of sight.
+
 ## How we ask
 
-We test three model families from Direction 5: video encoders (V-JEPA 2, V-JEPA 2.1, VideoMAE), a recurrent 3D model (CUT3R) and a video-language model (SmolVLM2), with single-frame DINOv2 and random weights as controls. We render matched pairs of clips that are **pixel-identical once the objects are hidden** and differ only in which colour went behind which wall. Any difference between the two clips' hidden-frame representations therefore comes from memory of the binding. The benchmark has two conditions:
+We render matched pairs of clips that are **pixel-identical once the objects are hidden** and differ only in which colour went behind which wall. Any difference between the two clips' hidden-frame representations therefore comes from memory of the binding. The benchmark has two conditions:
 
 - **Static set (60 scenes).** Two balls roll behind two identical walls and stop there. In the matched clip the colours are swapped.
 - **Tracking set (120 scenes).** Each colour enters from a fixed side. The two clips differ only in whether each ball stops behind its near wall or crosses the gap, in view, to the far one. A memory of where each colour entered scores at chance; a code that follows the ball, or records where it was last seen, does not.
