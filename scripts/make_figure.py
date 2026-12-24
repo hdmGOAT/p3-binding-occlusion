@@ -48,7 +48,7 @@ def panel_a(ax):
             label="CUT3R (recurrent state)")
     chance(ax)
     ax.axvspan(-6, -2, color="#efefef", zorder=-1)
-    ax.text(-4, 103, "visible", ha="center", fontsize=6.5, color=INK2)
+    ax.text(-4.6, 64, "balls visible", ha="center", va="center", rotation=90, fontsize=6.5, color=INK2)
     ax.set_xticks([-4, 0, 12, 24, 36], ["", "0", "12", "24", "36"])
     ax.set_xlim(-6, 38)
     ax.set_ylim(15, 106)
@@ -61,7 +61,7 @@ def panel_a(ax):
 def panel_b(ax):
     r = json.loads((RES / "cross_v1/robust_all.json").read_text())
     models = [("V-JEPA\n2", "V-JEPA 2 [all]"), ("V-JEPA\n2.1", "V-JEPA 2.1 [all]"), ("Video-\nMAE", "VideoMAE [all]"),
-              ("Random\nweights", "random [all]"), ("CUT3R\nstate", "CUT3R [state]"), ("SmolVLM2\nL24", "SmolVLM2 [L24 answer]")]
+              ("Random\nweights", "random [all]"), ("CUT3R\nstate", "CUT3R [state]"), ("Smol-\nVLM2\nL24", "SmolVLM2 [L24 answer]")]
     for i, (lab, key) in enumerate(models):
         for j, (probe, fill) in enumerate((("linear", True), ("mlp", False))):
             q = r[f"{key} {probe}"]
@@ -71,7 +71,7 @@ def panel_b(ax):
                 ax.errorbar(xx, 100 * p, yerr=ci(p, n), fmt="o" if fill else "o", ms=4, color=col,
                             mfc=col if fill else "white", mew=1.0, elinewidth=0.8, capsize=0)
     chance(ax)
-    ax.set_xticks(range(len(models)), [m[0] for m in models], fontsize=7)
+    ax.set_xticks(range(len(models)), [m[0] for m in models], fontsize=6.5)
     ax.set_ylim(0, 105)
     ax.set_ylabel("2AFC accuracy (%), 120 scenes")
     ax.set_title("B  Tracking set: ball crosses to the other wall", loc="left", fontsize=8.5, color=INK)
@@ -79,7 +79,7 @@ def panel_b(ax):
          plt.Line2D([], [], marker="o", ls="", color=GREY, ms=4, label="static-set probe, transferred"),
          plt.Line2D([], [], marker="o", ls="", color=INK2, ms=4, label="linear"),
          plt.Line2D([], [], marker="o", ls="", color=INK2, mfc="white", ms=4, label="one hidden layer")]
-    ax.legend(handles=h, fontsize=6.5, loc="lower left", ncol=2)
+    ax.legend(handles=h, fontsize=6.5, loc="lower left", ncol=1, frameon=False)
 
 
 def panel_c(ax):
@@ -103,11 +103,11 @@ def panel_d(ax):
     v = json.loads((RES / "pair_v1/vlm_probe_smolvlm2.json").read_text())
     L = [6, 12, 18, 24]
     for key, lab, col, mk in (("pair_cv_answer", "static set, probe trained on static set", BLUE, "o"),
-                              ("cross_cv_answer", "cross set, probe trained on crossing clips", ORANGE, "s"),
+                              ("cross_cv_answer", "tracking set, probe trained on crossing clips", ORANGE, "s"),
                               ("transfer_answer", "tracking set, static-set probe transferred", AQUA, "^")):
         ax.plot(L, [100 * a for a in v[key]], color=col, marker=mk, ms=3.5, lw=1.4, label=lab)
     ax.axhline(48.8, color=INK2, lw=1.0, ls="--")
-    ax.text(24, 53, "spoken answer on\ncross set: 49%", fontsize=6.5, color=INK2, ha="right")
+    ax.text(24, 53, "spoken answer,\ntracking set: 49%", fontsize=6.5, color=INK2, ha="right")
     chance(ax)
     ax.set_xticks(L)
     ax.set_ylim(0, 106)
