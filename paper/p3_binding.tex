@@ -16,19 +16,23 @@
 \setlength{\parskip}{0.4em}
 \newcommand{\lab}[1]{\textbf{#1}\ }
 
-\title{\vspace{-1.2em}Probing Binding Through Occlusion in the Components of Video, 3D and Multimodal World Models}
+\title{Probing Binding Through Occlusion in the Components of Video, 3D and Multimodal World Models}
 \author{}
 \date{}
 
 \begin{document}
-\maketitle
-\vspace{-3.2em}
+\begin{center}
+{\Large\bfseries Probing Binding Through Occlusion in the Components\\[0.15em] of Video, 3D and Multimodal World Models\par}
+\vspace{0.6em}
+{\small Direction 5 (3D, video and multimodal) \,\textperiodcentered\, Open problem P3: Models may not bind entities compositionally\par}
+\end{center}
+\vspace{0.2em}
 
-\noindent Direction 5: Open problem P3 -- Models may not bind entities compositionally. (3D, video and multimodal -- Do models keep a consistent picture of the physical world over time?)
+\section*{\large P3. Do world models bind an object's identity to its location, and update that binding when the object moves?}
 
-\section*{P3. Do world models bind an object's identity to its location, and update that binding when the object moves?}
-
-\noindent\emph{Summary. Video, 3D and multimodal models bind an object's identity to its location, and a latent predictor carries this binding into its forecast. The binding is not updated when the object moves, even when the movement is seen, although the movement itself is represented. The models hold the information needed to follow a moved object but do not integrate it into the binding.}
+\begin{quote}\small
+\textbf{Summary.} Video, 3D and multimodal models bind an object's identity to its location, and a latent predictor carries this binding into its forecast. The binding is not updated when the object moves, even when the movement is seen, although the movement itself is represented. The models hold the information needed to follow a moved object but do not integrate it into the binding.
+\end{quote}
 
 \lab{The problem.} Problem P3 concerns whether world models represent a scene as a set of bound, reusable entities or as an entangled whole that fails to generalise to novel configurations. For a model that must act upon objects it cannot currently observe, the problem can be stated as three questions:
 \begin{enumerate}[nosep,leftmargin=2.2em,label=\textbf{Q\arabic*.}]
