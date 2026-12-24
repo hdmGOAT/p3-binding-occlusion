@@ -14,7 +14,7 @@ P3 asks whether world models represent scenes as bound, reusable objects. For a 
 
 ## Answers
 
-**In brief:** video, 3D and multimodal models bind an object's identity to its location, and a latent predictor carries this binding into its forecast. The binding is not updated when the object moves, even when the movement is seen, although the movement itself is represented.
+Video, 3D and multimodal models bind an object's identity to its location, and a latent predictor carries this binding into its forecast. The binding is not updated when the object moves, even when the movement is seen, although the movement itself is represented.
 
 - **Q1: Yes.** Video encoders keep which colour went behind which wall for at least 36 hidden frames (75–95%; guessing scores 50%). A recurrent 3D model (CUT3R) holds the binding only for a few frames.
 - **Q2: Partly** (tested in V-JEPA, the only models with a predictor).
@@ -41,7 +41,7 @@ None of these models is action-conditioned, so the results concern the encoder, 
 
 ## How we ask
 
-We render matched pairs of clips that are **pixel-identical once the objects are hidden** and differ only in which colour went behind which wall. Any difference between the two clips' hidden-frame representations therefore comes from memory of the binding. The benchmark has two conditions:
+We render matched pairs of clips that are pixel-identical once the objects are hidden and differ only in which colour went behind which wall. Any difference between the two clips' hidden-frame representations therefore comes from memory of the binding. The benchmark has two conditions:
 
 - **Static set (60 scenes).** Two balls roll behind two identical walls and stop there. In the matched clip the colours are swapped.
 - **Tracking set (120 scenes).** Each colour enters from a fixed side. The two clips differ only in whether each ball stops behind its near wall or crosses the gap, in view, to the far one. A memory of where each colour entered scores at chance; a code that follows the ball, or records where it was last seen, does not.
@@ -59,9 +59,9 @@ We render matched pairs of clips that are **pixel-identical once the objects are
 | Tracking, static-set probe transferred | 56 / 56 | 51 / 47 | 58 / 52 | 50 | 53 / 50 | 49 / 41 | 22 / 21 |
 | Tracking, probe trained on crossing clips | **68 / 77** | 58 / **75** | **66 / 75** | 50 | 52 / 57 | 58 / 52 | **90 / 98** |
 
-The scores are within-scene two-alternative forced-choice accuracy (%), where chance is 50%. Tracking cells give the linear / one-hidden-layer probe. **Bold** marks results above a permutation null at p ≤ 0.04. SmolVLM2 is read at layer 24, at the answer position. DINOv2 sees a single frame, and the two clips' frames are identical, so it scores exactly 50.
+The scores are within-scene two-alternative forced-choice accuracy (%), where chance is 50%. Tracking cells give the linear / one-hidden-layer probe. Bold marks results above a permutation null at p ≤ 0.04. SmolVLM2 is read at layer 24, at the answer position. DINOv2 sees a single frame, and the two clips' frames are identical, so it scores exactly 50.
 
-**Reveal test** (the walls fall; share of scenes in which the true context predicts the revealed balls better, causal targets):
+In the reveal test the walls fall, and each cell gives the share of scenes in which the true context predicts the revealed balls better (causal targets):
 
 | | V-JEPA 2 | V-JEPA 2.1 |
 |---|---|---|
@@ -97,30 +97,21 @@ export VJEPA2_ROOT=../vjepa2 CUT3R_ROOT=../CUT3R
 bash scripts/run_all.sh
 ```
 
-**Paths.** Outputs go to `out/`. The analyses print the tables and write JSON next to the features. `results/` holds the copy used in the paper.
+Outputs go to `out/`. The analyses print the tables and write JSON next to the features; `results/` holds the copy used in the paper.
 
-**Run times on one RTX 3050:**
-- Rendering takes about 8.5 hours on CPU with 4 workers, plus about 6 hours for the reveal extension.
-- Feature extraction takes about 3 hours. The reveal test takes about 3 hours for V-JEPA 2.1 (its causal targets need many passes of the ViT-G teacher).
-- The permutation tests take about 20 minutes per subset on 16 cores.
+On one RTX 3050, rendering takes about 8.5 hours on CPU with 4 workers, plus about 6 hours for the reveal extension. Feature extraction takes about 3 hours, and the reveal test about 3 more for V-JEPA 2.1, whose causal targets need many passes of the ViT-G teacher. The permutation tests take about 20 minutes per subset on 16 cores.
 
-**Individual pieces:**
-- `python scripts/probe/pair_robust.py --subset all` reruns the tracking-set table from extracted features.
-- `python scripts/make_figure.py` redraws the results figure from `results/`.
+To rerun single steps, `python scripts/probe/pair_robust.py --subset all` rebuilds the tracking-set table from extracted features, and `python scripts/make_figure.py` redraws the results figure from `results/`.
 
-**Third-party models:**
-- V-JEPA 2-L and V-JEPA 2.1-L come via the `vjepa2` hub.
-- `MCG-NJU/videomae-large`, `facebook/dinov2-large` and `HuggingFaceTB/SmolVLM2-2.2B-Instruct` come from Hugging Face.
-- CUT3R uses the 224 linear-head checkpoint. It is loaded with a restricted unpickler (`scripts/probe/safe_ckpt.py`) that admits only tensor and container types.
+V-JEPA 2-L and V-JEPA 2.1-L come from the `vjepa2` hub; `MCG-NJU/videomae-large`, `facebook/dinov2-large` and `HuggingFaceTB/SmolVLM2-2.2B-Instruct` come from Hugging Face. CUT3R uses the 224 linear-head checkpoint, loaded with a restricted unpickler (`scripts/probe/safe_ckpt.py`) that admits only tensor and container types.
 
 ## Notes on the protocol
 
-- **Past-only reads.** Features at a hidden frame use only frames up to that frame.
-- **Pre-specified read-out.** The final block and the final layer were fixed before the tracking-set analysis. SmolVLM2 layer 18 is reported as exploratory.
-- **Two probes on the tracking set:**
-  - a probe trained on the static set and transferred unchanged, which asks whether the binding code follows the object;
-  - a probe trained on crossing clips, which asks whether the crossing is decodable at all.
-- **Permutation null.** It exchanges the two clips of random scenes and reruns the cross-validation (`pair_robust.py`).
+Features at a hidden frame use only frames up to that frame. The final block and the final layer were fixed before the tracking-set analysis; SmolVLM2 layer 18 is reported as exploratory.
+
+The tracking set uses two probes. A probe trained on the static set and transferred unchanged asks whether the binding code follows the object; a probe trained on crossing clips asks whether the crossing is decodable at all.
+
+The permutation null exchanges the two clips of random scenes and reruns the cross-validation (`pair_robust.py`).
 
 ## License
 
