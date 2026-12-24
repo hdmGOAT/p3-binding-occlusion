@@ -1,4 +1,4 @@
-# Probing binding through occlusion in the components of video, 3D and multimodal world models
+# Do world-model components bind objects? A matched-occlusion test in video, 3D and multimodal models
 
 Code, results and paper for a contribution to Direction 5, problem **P3** ("Models may not bind entities compositionally") of the Elemental Research working paper *Open Problems in World Models and Interpretability*.
 
@@ -6,18 +6,18 @@ Code, results and paper for a contribution to Direction 5, problem **P3** ("Mode
 
 ## Questions
 
-P3 asks whether world models represent scenes as bound, reusable objects. For a model that must act on objects it cannot see, that comes down to three questions:
+P3 asks whether world models represent a scene as bound, reusable objects or as an entangled whole that fails under novel combinations. We study the most basic binding an agent needs, an object's identity tied to its location:
 
-- **Q1.** Does the model bind each object's identity to its location?
+- **Q1.** Does the model bind each object's identity to its location, in a form that transfers to new combinations of objects?
 - **Q2.** Do the model's predictions depend on that binding?
-- **Q3.** Is the binding updated when an object moves to a new location?
+- **Q3.** Is the binding updated when an object moves?
 
 ## Answers
 
-In the pretrained video encoders we test, an object's identity is bound to its location, and V-JEPA's latent predictor carries this binding into its forecast; a recurrent 3D model holds it only briefly. When the object moves, even in full view, no model tested updates the binding, although the video encoders and the video-language model represent the movement.
+In the pretrained video encoders we test, an object's identity is bound to its location in a form that transfers to unseen combinations of objects, and V-JEPA's latent predictor carries this binding into its forecast; a recurrent 3D model holds it only briefly. When the object moves, even in full view, no model tested updates the binding, although the video encoders and the video-language model represent the movement.
 
-- **Q1: Yes.** Video encoders keep which colour went behind which wall for at least 36 hidden frames (75–95%; guessing scores 50%). A recurrent 3D model (CUT3R) holds the binding only for a few frames.
-- **Q2: Partly** (tested in V-JEPA, the only models tested that forecast future frames).
+- **Q1: Yes.** Video encoders keep which colour went behind which wall for at least 36 hidden frames (75–95%; guessing scores 50%), and the binding transfers to a colour pair never seen in training (70–95%). A recurrent 3D model (CUT3R) holds the binding only for a few frames.
+- **Q2: Partly** (tested in V-JEPA, the only tested models that forecast frames).
   - The forecast carries the binding, spread across the context. Removing it from the hidden phase, or from the visible history, halves it in the forecast. Keeping it only in the wall tokens leaves 4–5%.
   - The binding survives a 24-frame latent rollout.
   - But it barely shapes what the forecast expects when the walls fall. V-JEPA 2.1 favours the true arrangement by a minute margin (63–68% of scenes); V-JEPA 2 not at all.
@@ -41,7 +41,7 @@ None of these models is action-conditioned, so the results concern the encoder, 
 
 ## How we ask
 
-We render matched pairs of clips that are pixel-identical once the objects are hidden and differ only in which colour went behind which wall. Any difference between the two clips' hidden-frame representations therefore comes from memory of the binding. The benchmark has two conditions:
+While objects are visible, a probe can read colour and location from the current frame without any binding, so we hide them. We render matched pairs of clips that are pixel-identical once the objects are hidden and differ only in which colour went behind which wall. At a hidden frame, only a stored binding can tell the two clips apart. We test one form of binding, identity to location, with two objects. The benchmark has two conditions:
 
 - **Static set (60 scenes).** Two balls roll behind two identical walls and stop there. In the matched clip the colours are swapped.
 - **Tracking set (120 scenes).** Each colour enters from a fixed side. The two clips differ only in whether each ball stops behind its near wall or crosses the gap, in view, to the far one. A memory of where each colour entered scores at chance; a code that follows the ball, or records where it was last seen, does not.
