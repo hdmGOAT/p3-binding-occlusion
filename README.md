@@ -14,10 +14,10 @@ P3 asks whether world models represent scenes as bound, reusable objects. For a 
 
 ## Answers
 
-Video, 3D and multimodal models bind an object's identity to its location, and a latent predictor carries this binding into its forecast. The binding is not updated when the object moves, even when the movement is seen, although the movement itself is represented.
+In the pretrained video encoders we test, an object's identity is bound to its location, and V-JEPA's latent predictor carries this binding into its forecast; a recurrent 3D model holds it only briefly. When the object moves, even in full view, no model tested updates the binding, although the video encoders and the video-language model represent the movement.
 
 - **Q1: Yes.** Video encoders keep which colour went behind which wall for at least 36 hidden frames (75–95%; guessing scores 50%). A recurrent 3D model (CUT3R) holds the binding only for a few frames.
-- **Q2: Partly** (tested in V-JEPA, the only models with a predictor).
+- **Q2: Partly** (tested in V-JEPA, the only models tested that forecast future frames).
   - The forecast carries the binding, spread across the context. Removing it from the hidden phase, or from the visible history, halves it in the forecast. Keeping it only in the wall tokens leaves 4–5%.
   - The binding survives a 24-frame latent rollout.
   - But it barely shapes what the forecast expects when the walls fall. V-JEPA 2.1 favours the true arrangement by a minute margin (63–68% of scenes); V-JEPA 2 not at all.
