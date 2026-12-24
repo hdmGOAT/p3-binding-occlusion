@@ -23,7 +23,7 @@ P3 asks whether world models represent scenes as bound, reusable objects. For a 
   - But it barely shapes what the forecast expects when the walls fall. V-JEPA 2.1 favours the true arrangement by a minute margin (63–68% of scenes); V-JEPA 2 not at all.
 - **Q3: No.** When a ball crosses to the other wall in full view, the binding does not follow it, not even to where the ball was last seen.
   - When the walls fall, V-JEPA 2.1's forecast does not expect the balls where they went (45–50% of 88 scenes). The same test does detect its expectation when the balls stay put.
-  - The crossing itself is represented: probes trained on crossing clips decode it from all three video encoders (up to 75–77%) and from SmolVLM2 (98%). SmolVLM2's spoken answer is still at chance.
+  - The crossing itself is represented: probes trained on crossing clips decode it from all three video encoders (up to 75–77%) and from SmolVLM2 (98%). SmolVLM2's spoken answer is still at chance, although it names the visible balls' colours (99–100%) and answers correctly when the balls stay put (100%).
 
 ## Scope within world models
 
